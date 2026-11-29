@@ -1015,6 +1015,29 @@
       return Boolean(prod.isOffer && (!prod.offerEndsAt || Number(prod.offerEndsAt) > Date.now()));
     }
 
+    function expireOffersIfNeeded(syncToCloud = true) {
+      const now = Date.now();
+      let changed = false;
+      products.forEach(p => {
+        if (p.isOffer && p.offerEndsAt && Number(p.offerEndsAt) <= now) {
+          if (p.oldPriceSYP !== null && p.oldPriceSYP !== undefined && !isNaN(parseFloat(p.oldPriceSYP)) && Number(p.oldPriceSYP) > Number(p.priceSYP)) {
+            p.priceSYP = Number(p.oldPriceSYP);
+          }
+          p.isOffer = false;
+          p.oldPriceSYP = null;
+          p.offerEndsAt = null;
+          changed = true;
+        }
+      });
+      if (changed) {
+        saveLocalOnly();
+        if (syncToCloud && firebaseDbUrl) {
+          pushToCloud();
+        }
+      }
+      return changed;
+    }
+
     function normalizeFirebaseUrl(url) {
       if (!url) return "";
       let clean = url.trim().replace(/\/+$/, "");
@@ -1050,7 +1073,10 @@
         const data = await res.json();
         if (data) {
           if (Array.isArray(data.categories) && data.categories.length > 0) categories = data.categories;
-          if (Array.isArray(data.products)) products = data.products;
+          if (Array.isArray(data.products)) {
+            products = data.products;
+            expireOffersIfNeeded(true);
+          }
           if (Array.isArray(data.deliveryZones)) deliveryZones = data.deliveryZones;
           if (data.shopPhone) shopPhone = data.shopPhone;
           if (data.adminPin) adminPin = data.adminPin;
@@ -1208,6 +1234,7 @@
         document.getElementById('firebaseUrlInput').value = firebaseDbUrl;
       }
       history.replaceState({ overlay: 'home' }, "");
+      expireOffersIfNeeded(false);
       renderAdminDeliveryZones();
       renderDeliverySelect();
       renderCategoryTabs();
@@ -1521,11 +1548,13 @@
 
     function updateOfferCountdowns() {
       const now = Date.now();
+      let anyExpired = false;
       document.querySelectorAll('.offer-countdown').forEach(el => {
         const ends = Number(el.getAttribute('data-ends'));
         const diff = ends - now;
         if (diff <= 0) {
           el.textContent = "انتهى العرض";
+          anyExpired = true;
           return;
         }
         const d = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -1534,6 +1563,12 @@
         const s = Math.floor((diff / 1000) % 60);
         el.textContent = `${d > 0 ? d + 'ي ' : ''}${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
       });
+      if (anyExpired && expireOffersIfNeeded(true)) {
+        renderCategoryTabs();
+        renderOffersSection();
+        renderStore();
+        if (isAdminLoggedIn) renderAdminTable();
+      }
     }
     setInterval(updateOfferCountdowns, 1000);
 
@@ -1694,35 +1729,23 @@
       const subtotalSYP = cart.reduce((sum, i) => sum + (i.priceSYP * i.qty), 0);
       const totalSYP = subtotalSYP + deliverySYP;
 
-      let msg = `⚡ *طلب شراء جديد - TECHNO E Servis*
-`;
-      msg += `📍 *الفرع:* دمشق - المزة جبل - بناء 27
-`;
-      msg += `━━━━━━━━━━━━━━━━━━━
-`;
-      msg += `👤 *العميل:* ${name}
-`;
-      msg += `📞 *الهاتف:* ${phone}
-`;
-      msg += `🚚 *التوصيل:* ${zoneText}
-`;
-      if (notes) msg += `📝 *ملاحظات:* ${notes}
-`;
-      msg += `━━━━━━━━━━━━━━━━━━━
-`;
-      msg += `📦 *القطع المطلوبة:*
-`;
+      let msg = `⚡ *طلب شراء جديد - TECHNO E Servis*\n`;
+      msg += `📍 *الفرع:* دمشق - المزة جبل - بناء 27\n`;
+      msg += `━━━━━━━━━━━━━━━━━━━\n`;
+      msg += `👤 *العميل:* ${name}\n`;
+      msg += `📞 *الهاتف:* ${phone}\n`;
+      msg += `🚚 *التوصيل:* ${zoneText}\n`;
+      if (notes) msg += `📝 *ملاحظات:* ${notes}\n`;
+      msg += `━━━━━━━━━━━━━━━━━━━\n`;
+      msg += `📦 *القطع المطلوبة:*\n`;
 
       cart.forEach((i, idx) => {
         const brandStr = i.brand ? ` [${i.brand}]` : '';
-        msg += `${idx + 1}. ${i.name}${brandStr} (${i.qty}x) = ${formatSYP(i.priceSYP * i.qty)}
-`;
+        msg += `${idx + 1}. ${i.name}${brandStr} (${i.qty}x) = ${formatSYP(i.priceSYP * i.qty)}\n`;
       });
 
-      msg += `━━━━━━━━━━━━━━━━━━━
-`;
-      msg += `💰 *المجموع النهائي:* *${formatSYP(totalSYP)}*
-`;
+      msg += `━━━━━━━━━━━━━━━━━━━\n`;
+      msg += `💰 *المجموع النهائي:* *${formatSYP(totalSYP)}*\n`;
 
       cart = [];
       saveLocalOnly();
@@ -2275,12 +2298,9 @@
     function sendCalculatedSystemWhatsApp() {
       const inv = document.getElementById('recInvLabel').textContent;
       const bat = document.getElementById('recBatLabel').textContent;
-      let text = `⚡ *طلب عرض سعر منظومة طاقة (من حاسبة الموقع):*
-`;
-      text += `🔹 *الإنفرتر المقترح:* ${inv}
-`;
-      text += `🔹 *البطاريات المقترحة:* ${bat}
-`;
+      let text = `⚡ *طلب عرض سعر منظومة طاقة (من حاسبة الموقع):*\n`;
+      text += `🔹 *الإنفرتر المقترحة:* ${inv}\n`;
+      text += `🔹 *البطاريات المقترحة:* ${bat}\n`;
       text += `أرجو تزويدي بالأسعار المتوفرة عندكم في فرع المزة بالليرة السورية.`;
       closeCalcModal(true);
       window.open(`https://wa.me/${shopPhone}?text=${encodeURIComponent(text)}`, '_blank');
@@ -2355,20 +2375,14 @@
         return;
       }
 
-      let text = `🛠️ *حجز صيانة إنفرتر - ورشة Techno E Servis*
-`;
-      text += `⚡ *الموديل:* ${dev}
-`;
-      text += `⚠️ *وصف المشكلة:* ${fault}
-`;
+      let text = `🛠️ *حجز صيانة إنفرتر - ورشة Techno E Servis*\n`;
+      text += `⚡ *الموديل:* ${dev}\n`;
+      text += `⚠️ *وصف المشكلة:* ${fault}\n`;
       if (maintHasPhoto) {
-        text += `📸 *مرفق:* الزبون جهّز صورة للعطل/الشاشة (يرجى إرسالها في هذه المحادثة)
-`;
+        text += `📸 *مرفق:* الزبون جهّز صورة للعطل/الشاشة (يرجى إرسالها في هذه المحادثة)\n`;
       }
-      text += `👤 *العميل:* ${client}
-`;
-      text += `📍 *الفرع:* مزة جبل - بناء 27
-`;
+      text += `👤 *العميل:* ${client}\n`;
+      text += `📍 *الفرع:* مزة جبل - بناء 27\n`;
 
       closeMaintModal(true);
       window.open(`https://wa.me/${shopPhone}?text=${encodeURIComponent(text)}`, '_blank');
