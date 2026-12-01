@@ -141,6 +141,11 @@
             <span>العروض</span>
             <span id="headerOffersDot" class="hidden w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
           </button>
+
+          <button onclick="openPs4Section()" id="headerPs4Btn" class="px-3 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/50 text-xs font-black text-blue-300 transition-all flex items-center gap-1.5 shadow-sm">
+            <i class="fa-brands fa-playstation text-blue-400 text-sm"></i>
+            <span class="font-tech tracking-wide">PS4</span>
+          </button>
           
           <button id="adminHeaderBtn" onclick="handleAdminButtonClick()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition-all items-center gap-1.5">
             <i id="adminLockIcon" class="fa-solid fa-lock text-neonGreen"></i>
@@ -196,6 +201,16 @@
               <span>تصفح الأصناف والأسعار</span>
             </a>
 
+            <button onclick="scrollToOffers()" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-all flex items-center gap-1.5 shadow-md shadow-amber-500/20">
+              <i class="fa-solid fa-fire-flame-curved"></i>
+              <span>العروض والحسومات</span>
+            </button>
+
+            <button onclick="openPs4Section()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white border border-blue-400/40 text-xs font-black transition-all flex items-center gap-2 shadow-md shadow-blue-600/25">
+              <i class="fa-brands fa-playstation text-base"></i>
+              <span>قسم PlayStation 4</span>
+            </button>
+
             <button onclick="openCalcModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition-all flex items-center gap-1.5">
               <i class="fa-solid fa-calculator text-neonLime"></i>
               <span>احسب منظومتك</span>
@@ -226,6 +241,60 @@
         </div>
 
         <div id="offersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+      </section>
+
+      <!-- PLAYSTATION 4 (PS4) DEDICATED SECTION -->
+      <section id="ps4Section" class="space-y-4">
+        <div class="rounded-3xl bg-gradient-to-r from-blue-950/90 via-slate-900 to-indigo-950/90 border border-blue-500/40 p-5 sm:p-6 shadow-2xl space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-blue-600/20 border border-blue-400/40 text-blue-400 flex flex-col items-center justify-center shadow-lg flex-shrink-0">
+                <i class="fa-brands fa-playstation text-3xl sm:text-4xl"></i>
+                <span class="text-[9px] font-tech font-black tracking-widest text-white mt-0.5">PS4</span>
+              </div>
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-[11px] font-black mb-1">
+                  <i class="fa-solid fa-gamepad"></i>
+                  <span>مركز PlayStation 4 المتكامل</span>
+                </div>
+                <h2 class="text-lg sm:text-2xl font-black text-white">صيانة أجهزة PS4 • تثبيت ألعاب • تعديلات • يدّات وقطع تبديل</h2>
+                <p class="text-xs text-slate-300 mt-0.5">اختر القسم الفرعي أو ابحث عن اللعبة/الخدمة، وأضفها للسلة أو اطلبها مباشرة عبر واتساب مع خيار الدفع عبر شام كاش.</p>
+              </div>
+            </div>
+
+            <button onclick="openPs4ServiceModal()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs transition-all flex items-center justify-center gap-2 shadow-md shadow-blue-600/30 whitespace-nowrap">
+              <i class="fa-solid fa-wrench"></i>
+              <span>حجز صيانة / تعديل PS4</span>
+            </button>
+          </div>
+
+          <!-- PS4 Sub-Categories Tabs -->
+          <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between pt-2 border-t border-blue-500/20">
+            <div id="ps4SubCategoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              <!-- Rendered dynamically via JS -->
+            </div>
+
+            <div class="relative w-full sm:w-64">
+              <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-blue-300/60 text-xs"></i>
+              <input
+                type="text"
+                id="ps4SearchInput"
+                oninput="handlePs4Search(this.value)"
+                placeholder="ابحث عن لعبة، يدّة، خدمة PS4..."
+                class="w-full bg-slate-950/90 border border-blue-500/30 rounded-xl py-1.5 pr-8 pl-3 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-blue-400"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- PS4 Items Grid -->
+        <div id="ps4ItemsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+        <div id="noPs4ItemsFound" class="hidden text-center py-12 bg-slate-900/60 rounded-3xl border border-blue-500/20">
+          <i class="fa-brands fa-playstation text-4xl text-blue-400/50 mb-2"></i>
+          <p class="text-sm font-bold text-white">لا توجد ألعاب أو خدمات مضافة في هذا القسم حالياً</p>
+          <p class="text-xs text-slate-400 mt-1">سيتم إضافة الألعاب والخدمات والأسعار من لوحة الإدارة قريباً، أو يمكنك طلب صيانة/تعديل مباشرة عبر واتساب.</p>
+        </div>
       </section>
 
       <!-- DYNAMIC CATEGORIES & SEARCH BAR -->
@@ -306,6 +375,40 @@
         </div>
       </div>
 
+      <!-- SECRET USD EXCHANGE RATE BOX (OWNER ONLY) -->
+      <div class="bg-gradient-to-r from-amber-950/40 via-cardBg to-slate-900 border border-amber-500/40 p-4 sm:p-5 rounded-2xl space-y-2.5 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-black text-amber-400 flex items-center gap-2">
+              <i class="fa-solid fa-dollar-sign"></i>
+              <span>سعر صرف الدولار السري (خاص بالإدارة فقط)</span>
+            </h3>
+            <p class="text-[11px] text-slate-300 mt-0.5">لا يظهر للزبائن نهائياً؛ عند تغييره تتحدث أسعار كل القطع وألعاب وخدمات PS4 المسعرة بالدولار تلقائياً بالليرة السورية.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            مخفي عن الزبائن
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-1">
+            <input 
+              type="number" 
+              step="any" 
+              inputmode="decimal"
+              id="adminUsdRateInput" 
+              placeholder="سعر 1 دولار بالليرة السورية (مثلاً: 15000)" 
+              class="w-full bg-slate-950 border border-amber-500/40 rounded-xl px-3 py-2 text-xs text-amber-300 font-black focus:outline-none focus:border-amber-400"
+            />
+            <span class="absolute left-3 top-2 text-[11px] text-slate-400 font-bold">ل.س / $</span>
+          </div>
+          <button onclick="updateGlobalUsdRate()" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs whitespace-nowrap flex items-center justify-center gap-1.5 shadow">
+            <i class="fa-solid fa-arrows-rotate"></i>
+            <span>تحديث كل الأسعار تلقائياً</span>
+          </button>
+        </div>
+      </div>
+
       <!-- CLOUD SYNC STATUS BOX -->
       <div class="bg-gradient-to-br from-slate-900 to-cardBg border border-neonGreen/40 p-4 sm:p-5 rounded-2xl space-y-3 shadow-lg">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
@@ -333,6 +436,54 @@
             <i class="fa-solid fa-rotate"></i>
             <span>مزامنة فورية الآن</span>
           </button>
+        </div>
+      </div>
+
+      <!-- PLAYSTATION 4 (PS4) MANAGEMENT BOX (OWNER CONTROL) -->
+      <div class="bg-gradient-to-br from-blue-950/50 via-cardBg to-slate-900 border border-blue-500/40 p-4 sm:p-5 rounded-2xl space-y-4 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blue-500/25 pb-3">
+          <div>
+            <h3 class="text-sm font-black text-blue-300 flex items-center gap-2">
+              <i class="fa-brands fa-playstation text-blue-400 text-base"></i>
+              <span>إدارة قسم PlayStation 4 (أقسام فرعية، ألعاب، يدّات، صيانة وتعديلات)</span>
+            </h3>
+            <p class="text-[11px] text-slate-300 mt-0.5">أنشئ أقساماً فرعية داخل PS4 وأضف الألعاب والخدمات مع الصورة والسعر والفكرة عنها؛ تظهر للزبائن فوراً.</p>
+          </div>
+          <button onclick="openPs4ItemModal()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs shadow flex items-center gap-1.5">
+            <i class="fa-solid fa-plus"></i>
+            <span>إضافة لعبة / خدمة PS4</span>
+          </button>
+        </div>
+
+        <!-- Manage PS4 Sub-Categories -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-slate-300">الأقسام الفرعية ضمن قسم PS4 (يمكنك إضافة أو حذف أي قسم):</div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="newPs4SubCatInput" placeholder="اكتب اسم قسم فرعي جديد لـ PS4 (مثال: ألعاب أكشن، ألعاب كرة قدم، تعديل سوفتوير...)" class="flex-1 bg-slate-950 border border-blue-500/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-400" onkeydown="if(event.key==='Enter'){ event.preventDefault(); addPs4SubCategory(); }">
+            <button onclick="addPs4SubCategory()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-black rounded-xl text-xs whitespace-nowrap flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-folder-plus"></i>
+              <span>إضافة قسم PS4</span>
+            </button>
+          </div>
+          <div id="adminPs4SubCatsList" class="flex flex-wrap gap-2 pt-1"></div>
+        </div>
+
+        <!-- PS4 Items Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-right text-xs">
+            <thead class="bg-slate-950 text-blue-300 font-bold border-b border-slate-800">
+              <tr>
+                <th class="py-2.5 px-3">اللعبة / الخدمة</th>
+                <th class="py-2.5 px-3">القسم الفرعي</th>
+                <th class="py-2.5 px-3">النوع / الحالة</th>
+                <th class="py-2.5 px-3">السعر ($)</th>
+                <th class="py-2.5 px-3">السعر (ل.س)</th>
+                <th class="py-2.5 px-3 text-center">التوفر</th>
+                <th class="py-2.5 px-3 text-center">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="adminPs4TableBody" class="divide-y divide-slate-800 text-slate-200 bg-slate-900/40"></tbody>
+          </table>
         </div>
       </div>
 
@@ -426,6 +577,7 @@
                 <th class="py-2.5 px-3">القطعة</th>
                 <th class="py-2.5 px-3">الشركة المصنعة</th>
                 <th class="py-2.5 px-3">الصنف</th>
+                <th class="py-2.5 px-3">السعر ($)</th>
                 <th class="py-2.5 px-3">السعر (ل.س)</th>
                 <th class="py-2.5 px-3 text-center">العرض والحسم</th>
                 <th class="py-2.5 px-3 text-center">التوفر</th>
@@ -612,17 +764,23 @@
           </div>
         </div>
 
-        <!-- Category & Price SYP -->
-        <div class="grid grid-cols-2 gap-2.5">
+        <!-- Category & Prices (USD Auto-Calc + SYP) -->
+        <div class="space-y-2.5">
           <div>
             <label class="block text-slate-300 font-semibold mb-1">الصنف / القسم *</label>
             <select id="pCategory" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
               <!-- Populated dynamically from categories list -->
             </select>
           </div>
-          <div>
-            <label class="block text-neonGreen font-semibold mb-1">السعر بالليرة السورية (أي رقم) *</label>
-            <input type="number" step="any" inputmode="decimal" id="pPriceSYP" required placeholder="اكتب أي رقم (مثلاً 47250)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-amber-400 font-semibold mb-1">سعر القطعة بالدولار ($ اختياري)</label>
+              <input type="number" step="any" inputmode="decimal" id="pPriceUSD" oninput="autoCalcSYPFromUSD()" placeholder="مثلاً: 15.5" class="w-full bg-slate-900 border border-amber-500/40 rounded-xl px-3 py-2 text-amber-300 font-bold">
+            </div>
+            <div>
+              <label class="block text-neonGreen font-semibold mb-1">السعر النهائي للزبون (ل.س) *</label>
+              <input type="number" step="any" inputmode="decimal" id="pPriceSYP" oninput="document.getElementById('pPriceUSD').value=''" required placeholder="يحسب تلقائياً أو اكتب يدوياً" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+            </div>
           </div>
         </div>
 
@@ -760,13 +918,17 @@
       </div>
 
       <div id="cartForm" class="pt-3 border-t border-slate-800 space-y-2.5 text-xs">
-        <h5 class="text-neonGreen font-black">بيانات الاستلام والتوصيل:</h5>
+        <h5 class="text-neonGreen font-black">بيانات الاستلام والدفع:</h5>
         <input type="text" id="custName" placeholder="الاسم الثلاثي *" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-white">
         <input type="tel" id="custPhone" placeholder="رقم الهاتف للتواصل *" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-white">
+        <select id="custPaymentMethod" class="w-full bg-slate-900 border border-emerald-500/40 rounded-xl px-3 py-1.5 text-neonLime font-bold">
+          <option value="نقداً عند الاستلام (كاش)">💵 الدفع نقداً عند الاستلام (كاش)</option>
+          <option value="تحويل عبر شام كاش (ShamCash)">📲 الدفع عبر شام كاش (ShamCash)</option>
+        </select>
         <select id="custZone" onchange="renderCartTotals()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-white">
           <!-- Populated dynamically via JS -->
         </select>
-        <textarea id="custNotes" rows="2" placeholder="العنوان الدقيق وملاحظات التركيب..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-white"></textarea>
+        <textarea id="custNotes" rows="2" placeholder="العنوان الدقيق وملاحظات الطلب أو رقم عملية شام كاش..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-white"></textarea>
       </div>
     </div>
 
@@ -803,6 +965,161 @@
       </div>
       <div class="bg-slate-950 rounded-2xl border border-slate-800 flex items-center justify-center overflow-hidden max-h-[75vh]">
         <img id="lightboxImg" src="" alt="تكبير الصورة" class="max-w-full max-h-[75vh] object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADD / EDIT PS4 ITEM MODAL (ADMIN) ================= -->
+  <div id="ps4ItemModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-3">
+    <div class="bg-cardBg border border-blue-500/40 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+        <h4 id="ps4ModalTitle" class="text-sm font-black text-white flex items-center gap-2">
+          <i class="fa-brands fa-playstation text-blue-400"></i>
+          <span>إضافة لعبة أو خدمة PS4</span>
+        </h4>
+        <button onclick="closePs4ItemModal()" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handlePs4ItemSubmit(event)" class="p-5 space-y-3 max-h-[82vh] overflow-y-auto text-xs">
+        <input type="hidden" id="editPs4ItemId" value="">
+        <input type="hidden" id="ps4CustomImageBase64" value="">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">اسم اللعبة / الخدمة / القطعة *</label>
+            <input type="text" id="ps4Name" required placeholder="مثال: FC 25 / يدّة PS4 أورجينال / تنظيف شامل" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-blue-300 font-semibold mb-1">القسم الفرعي ضمن PS4 *</label>
+            <select id="ps4SubCategorySelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div>
+            <label class="block text-amber-300 font-semibold mb-1">تصنيف / حالة (اختياري)</label>
+            <input type="text" id="ps4EditionTag" placeholder="مثال: أورجينال / كوبي درجة أولى / نسخة 9.00 - 13.02" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-amber-400 font-semibold mb-1">السعر بالدولار ($ اختياري)</label>
+              <input type="number" step="any" inputmode="decimal" id="ps4PriceUSD" oninput="autoCalcPs4SYPFromUSD()" placeholder="مثلاً: 10" class="w-full bg-slate-900 border border-amber-500/40 rounded-xl px-3 py-2 text-amber-300 font-bold">
+            </div>
+            <div>
+              <label class="block text-neonGreen font-semibold mb-1">السعر النهائي للزبون (ل.س) *</label>
+              <input type="number" step="any" inputmode="decimal" id="ps4PriceSYP" oninput="document.getElementById('ps4PriceUSD').value=''" required placeholder="يحسب تلقائياً أو اكتب يدوياً" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+            </div>
+          </div>
+        </div>
+
+        <!-- Game / Item Image Upload -->
+        <div class="p-3 bg-slate-950/90 rounded-2xl border border-slate-800 space-y-2.5">
+          <label class="block text-blue-300 font-bold text-[11px]">
+            <i class="fa-solid fa-camera mr-1"></i> صورة اللعبة أو القطعة (اختياري - كاميرا أو استوديو)
+          </label>
+          <div class="flex items-center gap-3">
+            <div class="w-20 h-20 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center overflow-hidden flex-shrink-0">
+              <img id="ps4ImagePreview" src="" alt="معاينة" class="w-full h-full object-cover hidden" />
+              <i id="ps4ImagePlaceholder" class="fa-brands fa-playstation text-blue-400/50 text-2xl"></i>
+            </div>
+            <div class="flex-1 space-y-2">
+              <div class="flex flex-wrap gap-1.5">
+                <label class="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-blue-600 hover:bg-blue-500 text-white font-black rounded-xl cursor-pointer text-[11px] shadow">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>التقاط بالكاميرا</span>
+                  <input type="file" id="ps4CameraInput" accept="image/*" capture="environment" class="hidden" onchange="handlePs4ImageUpload(event)">
+                </label>
+                <label class="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl cursor-pointer text-[11px] border border-slate-700">
+                  <i class="fa-solid fa-images text-blue-400"></i>
+                  <span>من الاستوديو</span>
+                  <input type="file" id="ps4GalleryInput" accept="image/*" class="hidden" onchange="handlePs4ImageUpload(event)">
+                </label>
+              </div>
+              <button type="button" id="removePs4ImgBtn" onclick="removePs4UploadedImage()" class="hidden text-red-400 hover:text-red-300 text-[11px] font-bold">
+                <i class="fa-solid fa-trash mr-1"></i> حذف الصورة
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">الفكرة عن اللعبة / تفاصيل الخدمة *</label>
+          <textarea id="ps4Desc" rows="3" placeholder="اكتب فكرة مختصرة عن اللعبة (قصة، نمط اللعب، لاعبين...) أو تفاصيل خدمة الصيانة/التعديل..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">حالة التوفر</label>
+          <select id="ps4InStock" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+            <option value="true">متوفر حالياً</option>
+            <option value="false">غير متوفر حالياً</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+          <button type="button" onclick="closePs4ItemModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold">إلغاء</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black">حفظ ونشر في قسم PS4</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= PS4 SERVICE / QUICK REQUEST MODAL ================= -->
+  <div id="ps4ServiceModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-3">
+    <div class="bg-cardBg border border-blue-500/40 rounded-3xl w-full max-w-md p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-sm font-black text-white flex items-center gap-2">
+          <i class="fa-brands fa-playstation text-blue-400 text-base"></i>
+          <span>طلب خدمة أو صيانة PlayStation 4</span>
+        </h3>
+        <button onclick="closePs4ServiceModal()" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">نوع الخدمة المطلوبة *</label>
+          <select id="ps4ReqType" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+            <option value="صيانة أجهزة PS4">صيانة أجهزة PS4</option>
+            <option value="تثبيت ألعاب">تثبيت ألعاب PS4</option>
+            <option value="تعديلات">تعديلات سوفتوير / تهكير</option>
+            <option value="يدّات أصلية وكوبي">يدّات PS4 (أورجينال / كوبي)</option>
+            <option value="تنظيف">تنظيف داخلي ومعجون تبريد</option>
+            <option value="قطع تبديل">قطع تبديل وإكسسوارات</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">موديل الجهاز / رقم التحديث (إن وُجد)</label>
+          <input type="text" id="ps4ReqModel" placeholder="مثال: PS4 Slim / Fat / Pro — تحديث 9.00 أو 13.02" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-400">
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">تفاصيل الطلب أو الألعاب المطلوبة *</label>
+          <textarea id="ps4ReqDetails" rows="3" placeholder="اكتب أسماء الألعاب المطلوبة أو وصف العطل أو نوع اليدّة/القطعة..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-400"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-neonLime font-semibold mb-1">طريقة الدفع المفضلة</label>
+          <select id="ps4ReqPayment" class="w-full bg-slate-900 border border-emerald-500/40 rounded-xl px-3 py-2 text-neonLime font-bold">
+            <option value="نقداً عند الاستلام (كاش)">💵 الدفع نقداً عند الاستلام (كاش)</option>
+            <option value="تحويل عبر شام كاش (ShamCash)">📲 الدفع عبر شام كاش (ShamCash)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">الاسم ورقم الهاتف للتواصل *</label>
+          <input type="text" id="ps4ReqClient" placeholder="اسمك ورقم الموبايل" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-400">
+        </div>
+
+        <button onclick="sendPs4WhatsApp()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-black rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+          <span>إرسال الطلب عبر واتساب فوراً</span>
+        </button>
       </div>
     </div>
   </div>
@@ -945,15 +1262,29 @@
       { id: "z_gov", name: "شحن للمحافظات بولمان", fee: 90000 }
     ];
 
+    const DEFAULT_PS4_SUBCATEGORIES = [
+      "صيانة أجهزة PS4",
+      "تثبيت ألعاب",
+      "تعديلات",
+      "يدّات أصلية وكوبي",
+      "تنظيف",
+      "قطع تبديل"
+    ];
+
     let firebaseDbUrl = HARDCODED_FIREBASE_URL || localStorage.getItem('tekno_syp_fb_url') || "";
     let categories = JSON.parse(localStorage.getItem('tekno_syp_cats')) || DEFAULT_CATEGORIES;
     let products = JSON.parse(localStorage.getItem('tekno_syp_prods')) || DEFAULT_PRODUCTS;
+    let ps4SubCategories = JSON.parse(localStorage.getItem('tekno_syp_ps4_cats')) || DEFAULT_PS4_SUBCATEGORIES;
+    let ps4Items = JSON.parse(localStorage.getItem('tekno_syp_ps4_items')) || [];
     let shopPhone = localStorage.getItem('tekno_syp_phone') || "963992668807";
     let adminPin = localStorage.getItem('tekno_syp_pin') || "7788";
     let cart = JSON.parse(localStorage.getItem('tekno_syp_cart')) || [];
     let deliveryZones = JSON.parse(localStorage.getItem('tekno_syp_zones')) || DEFAULT_DELIVERY_ZONES;
+    let usdRate = parseFloat(localStorage.getItem('tekno_syp_usd_rate')) || 15000;
 
     let activeCategory = "all";
+    let activePs4SubCategory = "all";
+    let ps4SearchQuery = "";
     let searchQuery = "";
     let onlyInStock = false;
     let onlyOffers = false;
@@ -1031,19 +1362,32 @@
             products = data.products;
             expireOffersIfNeeded(true);
           }
+          if (Array.isArray(data.ps4SubCategories) && data.ps4SubCategories.length > 0) ps4SubCategories = data.ps4SubCategories;
+          if (Array.isArray(data.ps4Items)) ps4Items = data.ps4Items;
           if (Array.isArray(data.deliveryZones)) deliveryZones = data.deliveryZones;
           if (data.shopPhone) shopPhone = data.shopPhone;
           if (data.adminPin) adminPin = data.adminPin;
+          if (data.usdRate) {
+            usdRate = parseFloat(data.usdRate) || usdRate;
+            const rateInput = document.getElementById('adminUsdRateInput');
+            if (rateInput) rateInput.value = usdRate;
+          }
 
           saveLocalOnly();
-          renderAdminDeliveryZones();
+          const rateInput = document.getElementById('adminUsdRateInput');
+        if (rateInput) rateInput.value = usdRate;
+        renderAdminDeliveryZones();
           renderDeliverySelect();
           renderCategoryTabs();
           renderOffersSection();
+          renderPs4SubCategoryTabs();
+          renderPs4Section();
           renderStore();
           if (isAdminLoggedIn) {
             renderAdminCategoriesList();
             renderAdminTable();
+            renderAdminPs4SubCatsList();
+            renderAdminPs4Table();
           }
           updateSyncUI(true);
         } else {
@@ -1072,9 +1416,12 @@
           ...existingData,
           categories,
           products,
+          ps4SubCategories,
+          ps4Items,
           deliveryZones,
           shopPhone,
           adminPin,
+          usdRate,
           updatedAt: Date.now()
         };
         const res = await fetch(`${cleanUrl}/techno_store_data.json`, {
@@ -1107,10 +1454,13 @@
       try {
         localStorage.setItem('tekno_syp_cats', JSON.stringify(categories));
         localStorage.setItem('tekno_syp_prods', JSON.stringify(products));
+        localStorage.setItem('tekno_syp_ps4_cats', JSON.stringify(ps4SubCategories));
+        localStorage.setItem('tekno_syp_ps4_items', JSON.stringify(ps4Items));
         localStorage.setItem('tekno_syp_phone', shopPhone);
         localStorage.setItem('tekno_syp_pin', adminPin);
         localStorage.setItem('tekno_syp_cart', JSON.stringify(cart));
         localStorage.setItem('tekno_syp_zones', JSON.stringify(deliveryZones));
+        localStorage.setItem('tekno_syp_usd_rate', String(usdRate));
       } catch (e) {
         showToast("تنبيه: مساحة التخزين المحلية ممتلئة", "error");
       }
@@ -1123,8 +1473,101 @@
       }
     }
 
+    /* Secret USD Exchange Rate Logic (Store + PS4) */
+    function autoCalcSYPFromUSD() {
+      const usd = parseFloat(document.getElementById('pPriceUSD').value);
+      const rate = parseFloat(document.getElementById('adminUsdRateInput')?.value) || usdRate;
+      if (!isNaN(usd) && usd >= 0 && rate > 0) {
+        document.getElementById('pPriceSYP').value = Math.round(usd * rate);
+      }
+    }
+
+    function autoCalcPs4SYPFromUSD() {
+      const usd = parseFloat(document.getElementById('ps4PriceUSD').value);
+      const rate = parseFloat(document.getElementById('adminUsdRateInput')?.value) || usdRate;
+      if (!isNaN(usd) && usd >= 0 && rate > 0) {
+        document.getElementById('ps4PriceSYP').value = Math.round(usd * rate);
+      }
+    }
+
+    function updateGlobalUsdRate() {
+      const newRate = parseFloat(document.getElementById('adminUsdRateInput').value);
+      if (isNaN(newRate) || newRate <= 0) {
+        showToast("يرجى إدخال سعر صرف صحيح للدولار", "error");
+        return;
+      }
+      usdRate = newRate;
+      let updatedStoreCount = 0;
+      let updatedPs4Count = 0;
+
+      products.forEach(p => {
+        if (p.priceUSD !== null && p.priceUSD !== undefined && !isNaN(parseFloat(p.priceUSD))) {
+          p.priceSYP = Math.round(parseFloat(p.priceUSD) * usdRate);
+          updatedStoreCount++;
+        }
+      });
+
+      ps4Items.forEach(item => {
+        if (item.priceUSD !== null && item.priceUSD !== undefined && !isNaN(parseFloat(item.priceUSD))) {
+          item.priceSYP = Math.round(parseFloat(item.priceUSD) * usdRate);
+          updatedPs4Count++;
+        }
+      });
+
+      saveStorage();
+      renderAdminTable();
+      renderAdminPs4Table();
+      renderOffersSection();
+      renderPs4Section();
+      renderStore();
+      showToast(`تم تحديث الصرف (${formatSYP(usdRate)}) وتعديل ${updatedStoreCount} قطعة و ${updatedPs4Count} عنصر PS4 تلقائياً`, "success");
+    }
+
+    function quickUsdEdit(id, val) {
+      const usd = parseFloat(val);
+      const item = products.find(x => x.id === id);
+      if (!item) return;
+      if (val.trim() === "" || isNaN(usd)) {
+        item.priceUSD = null;
+        saveStorage();
+        showToast("تم إلغاء الربط بالدولار لهذه القطعة");
+        return;
+      }
+      if (usd >= 0) {
+        item.priceUSD = usd;
+        item.priceSYP = Math.round(usd * usdRate);
+        saveStorage();
+        renderAdminTable();
+        renderOffersSection();
+        renderStore();
+        showToast(`تم تحديث السعر: ${usd}$ = ${formatSYP(item.priceSYP)}`, "success");
+      }
+    }
+
+    function quickPs4UsdEdit(id, val) {
+      const usd = parseFloat(val);
+      const item = ps4Items.find(x => x.id === id);
+      if (!item) return;
+      if (val.trim() === "" || isNaN(usd)) {
+        item.priceUSD = null;
+        saveStorage();
+        showToast("تم إلغاء الربط بالدولار لعنصر PS4");
+        return;
+      }
+      if (usd >= 0) {
+        item.priceUSD = usd;
+        item.priceSYP = Math.round(usd * usdRate);
+        saveStorage();
+        renderAdminPs4Table();
+        renderPs4Section();
+        showToast(`تم تحديث سعر PS4: ${usd}$ = ${formatSYP(item.priceSYP)}`, "success");
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('adminPhoneInput').value = shopPhone;
+      const rateInput = document.getElementById('adminUsdRateInput');
+      if (rateInput) rateInput.value = usdRate;
       if (firebaseDbUrl) {
         document.getElementById('firebaseUrlInput').value = firebaseDbUrl;
       }
@@ -1133,6 +1576,8 @@
       renderDeliverySelect();
       renderCategoryTabs();
       renderOffersSection();
+      renderPs4SubCategoryTabs();
+      renderPs4Section();
       renderStore();
       updateCartBadge();
 
@@ -1598,6 +2043,7 @@
     function exportWhatsAppOrder() {
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
+      const payMethod = document.getElementById('custPaymentMethod')?.value || 'نقداً عند الاستلام (كاش)';
       const notes = document.getElementById('custNotes').value.trim();
       const zoneSel = document.getElementById('custZone');
       const zoneText = zoneSel.options[zoneSel.selectedIndex].text;
@@ -1616,6 +2062,7 @@
       msg += `━━━━━━━━━━━━━━━━━━━\n`;
       msg += `👤 *العميل:* ${name}\n`;
       msg += `📞 *الهاتف:* ${phone}\n`;
+      msg += `💳 *طريقة الدفع:* ${payMethod}\n`;
       msg += `🚚 *التوصيل:* ${zoneText}\n`;
       if (notes) msg += `📝 *ملاحظات:* ${notes}\n`;
       msg += `━━━━━━━━━━━━━━━━━━━\n`;
@@ -1639,6 +2086,7 @@
     function printOrderInvoice() {
       const name = document.getElementById('custName').value.trim() || 'عميل محترم';
       const phone = document.getElementById('custPhone').value.trim() || '-';
+      const payMethod = document.getElementById('custPaymentMethod')?.value || 'نقداً عند الاستلام';
       const subtotalSYP = cart.reduce((sum, i) => sum + (i.priceSYP * i.qty), 0);
       const deliverySYP = parseFloat(document.getElementById('custZone')?.value) || 0;
       const totalSYP = subtotalSYP + deliverySYP;
@@ -1659,7 +2107,7 @@
           <h2>Techno E Servis | أنظمة طاقة وإنفرترات وإنارة</h2>
           <p>دمشق - المزة جبل - فيلات متصلة - بناء 27 | هاتف: 0992668807</p>
           <hr>
-          <p><strong>العميل:</strong> ${name} | <strong>الهاتف:</strong> ${phone}</p>
+          <p><strong>العميل:</strong> ${name} | <strong>الهاتف:</strong> ${phone} | <strong>طريقة الدفع:</strong> ${payMethod}</p>
           <table>
             <thead>
               <tr><th>#</th><th>القطعة</th><th>الشركة</th><th>الكمية</th><th>السعر (ل.س)</th><th>الإجمالي (ل.س)</th></tr>
@@ -1745,6 +2193,8 @@
         renderAdminDeliveryZones();
         renderAdminCategoriesList();
         renderAdminTable();
+        renderAdminPs4SubCatsList();
+        renderAdminPs4Table();
       } else {
         document.getElementById('storeView').classList.remove('hidden');
         document.getElementById('adminView').classList.add('hidden');
@@ -1812,6 +2262,7 @@
       const tbody = document.getElementById('adminTableBody');
       tbody.innerHTML = products.map(p => {
         const hasImg = p.image && p.image.trim().length > 0;
+        const usdVal = (p.priceUSD !== null && p.priceUSD !== undefined) ? p.priceUSD : "";
         const offerActive = isProductOfferActive(p);
 
         let discountPill = "";
@@ -1830,6 +2281,20 @@
             </td>
             <td class="py-2.5 px-3 text-amber-300 font-semibold">${p.brand || '-'}</td>
             <td class="py-2.5 px-3 text-slate-300">${p.category}</td>
+            <td class="py-2.5 px-3">
+              <div class="flex items-center gap-1">
+                <input 
+                  type="number" 
+                  step="any" 
+                  inputmode="decimal"
+                  value="${usdVal}" 
+                  placeholder="-"
+                  onchange="quickUsdEdit('${p.id}', this.value)" 
+                  class="w-20 bg-slate-900 border border-amber-500/40 rounded-lg px-2 py-1 text-xs text-amber-300 font-bold"
+                />
+                <span class="text-[10px] text-amber-400">$</span>
+              </div>
+            </td>
             <td class="py-2.5 px-3">
               <div class="flex items-center gap-1">
                 <input 
@@ -1895,9 +2360,11 @@
         const item = products.find(x => x.id === id);
         if (item) {
           item.priceSYP = p;
+          item.priceUSD = null;
           saveStorage();
           renderAdminTable();
           renderOffersSection();
+          renderStore();
           showToast(`تم تعديل السعر إلى ${formatSYP(p)}`, "success");
         }
       }
@@ -2023,6 +2490,7 @@
       document.getElementById('pName').value = "";
       document.getElementById('pBrand').value = "";
       populateCategorySelect(categories[0] || "إنفرترات");
+      document.getElementById('pPriceUSD').value = "";
       document.getElementById('pPriceSYP').value = "";
       document.getElementById('pIsOffer').checked = false;
       toggleOfferFields(false);
@@ -2047,6 +2515,7 @@
       document.getElementById('pName').value = p.name;
       document.getElementById('pBrand').value = p.brand || "";
       populateCategorySelect(p.category);
+      document.getElementById('pPriceUSD').value = (p.priceUSD !== null && p.priceUSD !== undefined) ? p.priceUSD : "";
       document.getElementById('pPriceSYP').value = p.priceSYP;
       document.getElementById('pIsOffer').checked = !!p.isOffer;
       toggleOfferFields(!!p.isOffer);
@@ -2078,6 +2547,8 @@
       const name = document.getElementById('pName').value.trim();
       const brand = document.getElementById('pBrand').value.trim();
       const category = document.getElementById('pCategory').value;
+      const rawUsd = parseFloat(document.getElementById('pPriceUSD').value);
+      const priceUSD = isNaN(rawUsd) ? null : rawUsd;
       const priceSYP = parseFloat(document.getElementById('pPriceSYP').value);
       const isOffer = document.getElementById('pIsOffer').checked;
       const rawOld = parseFloat(document.getElementById('pOldPriceSYP').value);
@@ -2098,13 +2569,13 @@
       if (id) {
         const idx = products.findIndex(x => x.id === id);
         if (idx !== -1) {
-          products[idx] = { ...products[idx], name, brand, category, priceSYP, isOffer, oldPriceSYP, offerEndsAt, voltage, power, charger, warranty, inStock, icon, description, image };
+          products[idx] = { ...products[idx], name, brand, category, priceUSD, priceSYP, isOffer, oldPriceSYP, offerEndsAt, voltage, power, charger, warranty, inStock, icon, description, image };
           showToast("تم تحديث بيانات القطعة والعرض", "success");
         }
       } else {
         products.unshift({
           id: "p_" + Date.now(),
-          name, brand, category, priceSYP, isOffer, oldPriceSYP, offerEndsAt, voltage, power, charger, warranty, inStock, icon, description, image
+          name, brand, category, priceUSD, priceSYP, isOffer, oldPriceSYP, offerEndsAt, voltage, power, charger, warranty, inStock, icon, description, image
         });
         showToast("تمت إضافة القطعة بنجاح", "success");
       }
@@ -2266,11 +2737,463 @@
 
     /* Image Lightbox Zoom */
     function openImageLightbox(prodId) {
-      const prod = products.find(p => p.id === prodId);
+      const prod = products.find(p => p.id === prodId) || ps4Items.find(p => p.id === prodId);
       if (!prod || !prod.image) return;
       document.getElementById('lightboxImg').src = prod.image;
       document.getElementById('lightboxTitle').textContent = prod.name;
       document.getElementById('imageLightboxModal').classList.remove('hidden');
+    }
+
+    /* ================= PLAYSTATION 4 (PS4) LOGIC ================= */
+    function openPs4Section() {
+      if (!document.getElementById('adminView').classList.contains('hidden')) {
+        switchView('store');
+      }
+      document.getElementById('ps4Section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderPs4SubCategoryTabs() {
+      const container = document.getElementById('ps4SubCategoryTabs');
+      if (!container) return;
+
+      let html = `
+        <button onclick="filterPs4SubCategory('all')" class="px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap transition-all ${activePs4SubCategory === 'all' ? 'bg-blue-600 text-white shadow' : 'bg-slate-950/80 text-blue-200 border border-blue-500/30 hover:bg-blue-900/40'}">
+          الكل (${ps4Items.length})
+        </button>
+      `;
+
+      ps4SubCategories.forEach(sub => {
+        const count = ps4Items.filter(item => item.subCategory === sub).length;
+        const isActive = activePs4SubCategory === sub;
+        html += `
+          <button onclick="filterPs4SubCategory('${sub}')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${isActive ? 'bg-blue-600 text-white shadow' : 'bg-slate-950/80 text-slate-300 border border-blue-500/20 hover:bg-blue-900/30'}">
+            ${sub} <span class="opacity-75 text-[10px]">(${count})</span>
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function filterPs4SubCategory(sub) {
+      activePs4SubCategory = sub;
+      renderPs4SubCategoryTabs();
+      renderPs4Section();
+    }
+
+    function handlePs4Search(val) {
+      ps4SearchQuery = val.trim().toLowerCase();
+      renderPs4Section();
+    }
+
+    function renderPs4Section() {
+      const grid = document.getElementById('ps4ItemsGrid');
+      const noFound = document.getElementById('noPs4ItemsFound');
+      if (!grid || !noFound) return;
+
+      const filtered = ps4Items.filter(item => {
+        const subMatch = activePs4SubCategory === 'all' || item.subCategory === activePs4SubCategory;
+        const textMatch = item.name.toLowerCase().includes(ps4SearchQuery) ||
+                          (item.subCategory && item.subCategory.toLowerCase().includes(ps4SearchQuery)) ||
+                          (item.editionTag && item.editionTag.toLowerCase().includes(ps4SearchQuery)) ||
+                          (item.description && item.description.toLowerCase().includes(ps4SearchQuery));
+        return subMatch && textMatch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        noFound.classList.remove('hidden');
+        return;
+      }
+
+      noFound.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const hasImg = item.image && item.image.trim().length > 0;
+        return `
+          <div class="bg-cardBg border border-blue-500/30 hover:border-blue-400 rounded-3xl p-4 flex flex-col justify-between transition-all duration-200 shadow-lg shadow-blue-950/20">
+            <div>
+              <div class="flex items-center justify-between gap-1.5 mb-2.5 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10px] font-black px-2.5 py-0.5 rounded-lg bg-blue-600/20 text-blue-300 border border-blue-500/30">${item.subCategory}</span>
+                  ${item.editionTag ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">${item.editionTag}</span>` : ''}
+                </div>
+                ${item.inStock ? `
+                  <span class="text-[10px] font-black text-neonGreen bg-neonGreen/10 border border-neonGreen/30 px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-neonGreen animate-pulse"></span>
+                    متوفر
+                  </span>
+                ` : `
+                  <span class="text-[10px] font-bold text-red-400 bg-red-500/10 border border-red-500/20 px-2 py-0.5 rounded-full">
+                    غير متوفر
+                  </span>
+                `}
+              </div>
+
+              <div class="h-44 rounded-2xl bg-gradient-to-br from-slate-900 to-blue-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden mb-3">
+                ${hasImg ? `
+                  <img src="${item.image}" alt="${item.name}" onclick="openImageLightbox('${item.id}')" title="اضغط لتكبير الصورة" class="w-full h-full object-contain p-1.5 rounded-2xl cursor-zoom-in hover:scale-105 transition-transform duration-200" />
+                ` : `
+                  <i class="fa-brands fa-playstation text-5xl text-blue-400"></i>
+                `}
+                <span class="absolute bottom-1.5 left-2 text-[8px] font-tech text-blue-300 bg-black/75 px-1.5 py-0.5 rounded tracking-wider">PS4 • TECHNO E</span>
+              </div>
+
+              <h3 class="text-sm font-black text-white leading-snug">${item.name}</h3>
+              <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">${item.description || 'خدمة / لعبة PlayStation 4 مكفولة من مركز Techno E.'}</p>
+            </div>
+
+            <div class="pt-3 mt-3 border-t border-slate-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="text-lg font-black text-neonGreen">${formatSYP(item.priceSYP)}</div>
+                <span class="text-[10px] text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">متاح الدفع شام كاش</span>
+              </div>
+
+              ${item.inStock ? `
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="addPs4ToCart('${item.id}')" class="py-2 rounded-xl bg-neonGreen hover:bg-emerald-400 active:scale-95 text-slate-950 font-black text-[11px] transition-all flex items-center justify-center gap-1 shadow">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    <span>أضف للسلة</span>
+                  </button>
+                  <button onclick="orderPs4ItemDirectWhatsApp('${item.id}')" class="py-2 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-black text-[11px] transition-all flex items-center justify-center gap-1 shadow">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>اطلب واتساب</span>
+                  </button>
+                </div>
+              ` : `
+                <button disabled class="w-full py-2 rounded-xl bg-slate-900 text-slate-500 font-bold text-xs border border-slate-800 cursor-not-allowed">
+                  غير متوفر حالياً
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addPs4ToCart(id) {
+      const item = ps4Items.find(x => x.id === id);
+      if (!item || !item.inStock) return;
+      const existing = cart.find(c => c.id === item.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: item.id,
+          name: `[PS4] ${item.name}`,
+          brand: item.subCategory,
+          priceSYP: item.priceSYP,
+          qty: 1
+        });
+      }
+      saveLocalOnly();
+      updateCartBadge();
+      showToast(`تمت إضافة "${item.name}" إلى السلة`, "success");
+    }
+
+    function orderPs4ItemDirectWhatsApp(id) {
+      const item = ps4Items.find(x => x.id === id);
+      if (!item) return;
+      let msg = `🎮 *طلب جديد من قسم PlayStation 4 - TECHNO E Servis*\n`;
+      msg += `📍 *الفرع:* دمشق - المزة جبل - بناء 27\n`;
+      msg += `━━━━━━━━━━━━━━━━━━━\n`;
+      msg += `🔹 *القسم:* ${item.subCategory}\n`;
+      msg += `🎯 *الطلب:* ${item.name}\n`;
+      if (item.editionTag) msg += `🏷️ *المواصفات:* ${item.editionTag}\n`;
+      msg += `💰 *السعر:* ${formatSYP(item.priceSYP)}\n`;
+      msg += `💳 *طريقة الدفع المفضلة:* كاش أو شام كاش (ShamCash)\n`;
+      window.open(`https://wa.me/${shopPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    /* PS4 Admin Management */
+    function renderAdminPs4SubCatsList() {
+      const list = document.getElementById('adminPs4SubCatsList');
+      if (!list) return;
+      list.innerHTML = ps4SubCategories.map(sub => `
+        <div class="inline-flex items-center gap-2 bg-slate-950 border border-blue-500/30 px-3 py-1.5 rounded-xl text-xs text-blue-200">
+          <span class="font-bold">${sub}</span>
+          <button onclick="deletePs4SubCategory('${sub}')" class="text-red-400 hover:text-red-300 text-xs" title="حذف القسم">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function addPs4SubCategory() {
+      const input = document.getElementById('newPs4SubCatInput');
+      const val = input.value.trim();
+      if (!val) return;
+      if (ps4SubCategories.includes(val)) {
+        showToast("هذا القسم موجود مسبقاً في PS4!", "error");
+        return;
+      }
+      ps4SubCategories.push(val);
+      saveStorage();
+      input.value = "";
+      renderAdminPs4SubCatsList();
+      renderPs4SubCategoryTabs();
+      showToast(`تمت إضافة قسم "${val}" داخل PS4`, "success");
+    }
+
+    function deletePs4SubCategory(subName) {
+      if (ps4SubCategories.length <= 1) {
+        showToast("يجب بقاء قسم فرعي واحد على الأقل", "error");
+        return;
+      }
+      ps4SubCategories = ps4SubCategories.filter(s => s !== subName);
+      if (activePs4SubCategory === subName) activePs4SubCategory = "all";
+      saveStorage();
+      renderAdminPs4SubCatsList();
+      renderPs4SubCategoryTabs();
+      showToast(`تم حذف القسم "${subName}"`);
+    }
+
+    function populatePs4SubCategorySelect(selected = "") {
+      const sel = document.getElementById('ps4SubCategorySelect');
+      if (!sel) return;
+      sel.innerHTML = ps4SubCategories.map(s => `<option value="${s}" ${s === selected ? 'selected' : ''}>${s}</option>`).join('');
+    }
+
+    function renderAdminPs4Table() {
+      const tbody = document.getElementById('adminPs4TableBody');
+      if (!tbody) return;
+      if (ps4Items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">لا توجد عناصر في قسم PS4 بعد — اضغط "إضافة لعبة / خدمة PS4" للبدء.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = ps4Items.map(item => {
+        const hasImg = item.image && item.image.trim().length > 0;
+        const usdVal = (item.priceUSD !== null && item.priceUSD !== undefined) ? item.priceUSD : "";
+        return `
+          <tr class="hover:bg-slate-900/60">
+            <td class="py-2.5 px-3 font-bold text-white flex items-center gap-2">
+              <div class="w-9 h-9 rounded-lg bg-slate-900 border border-blue-500/30 flex items-center justify-center overflow-hidden flex-shrink-0">
+                ${hasImg ? `<img src="${item.image}" class="w-full h-full object-cover">` : `<i class="fa-brands fa-playstation text-blue-400 text-sm"></i>`}
+              </div>
+              <span class="truncate max-w-[160px]">${item.name}</span>
+            </td>
+            <td class="py-2.5 px-3 text-blue-300 font-semibold">${item.subCategory}</td>
+            <td class="py-2.5 px-3 text-amber-300">${item.editionTag || '-'}</td>
+            <td class="py-2.5 px-3">
+              <div class="flex items-center gap-1">
+                <input type="number" step="any" inputmode="decimal" value="${usdVal}" placeholder="-" onchange="quickPs4UsdEdit('${item.id}', this.value)" class="w-20 bg-slate-950 border border-amber-500/40 rounded-lg px-2 py-1 text-xs text-amber-300 font-bold" />
+                <span class="text-[10px] text-amber-400">$</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="flex items-center gap-1">
+                <input type="number" step="any" inputmode="decimal" value="${item.priceSYP}" onchange="quickPs4PriceEdit('${item.id}', this.value)" class="w-28 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-neonGreen font-bold" />
+                <span class="text-[10px] text-slate-400">ل.س</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <button onclick="togglePs4Stock('${item.id}')" class="px-2.5 py-1 rounded-lg text-[10px] font-black ${item.inStock ? 'bg-neonGreen/15 text-neonGreen border border-neonGreen/30' : 'bg-red-500/15 text-red-400 border border-red-500/30'}">
+                ${item.inStock ? 'متوفر' : 'غير متوفر'}
+              </button>
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <div class="flex items-center justify-center gap-2">
+                <button onclick="editPs4ItemModal('${item.id}')" class="p-1.5 bg-slate-800 rounded-lg text-cyan-400 hover:text-white" title="تعديل"><i class="fa-solid fa-pen-to-square"></i></button>
+                <button onclick="deletePs4Item('${item.id}')" class="p-1.5 bg-slate-800 rounded-lg text-red-400 hover:text-white" title="حذف"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function quickPs4PriceEdit(id, val) {
+      const p = parseFloat(val);
+      if (!isNaN(p) && p >= 0) {
+        const item = ps4Items.find(x => x.id === id);
+        if (item) {
+          item.priceSYP = p;
+          item.priceUSD = null;
+          saveStorage();
+          renderAdminPs4Table();
+          renderPs4Section();
+          showToast(`تم تعديل السعر إلى ${formatSYP(p)}`, "success");
+        }
+      }
+    }
+
+    function togglePs4Stock(id) {
+      const item = ps4Items.find(x => x.id === id);
+      if (item) {
+        item.inStock = !item.inStock;
+        saveStorage();
+        renderAdminPs4Table();
+        renderPs4Section();
+        showToast(`حالة "${item.name}": ${item.inStock ? 'متوفر' : 'غير متوفر'}`);
+      }
+    }
+
+    function deletePs4Item(id) {
+      ps4Items = ps4Items.filter(x => x.id !== id);
+      saveStorage();
+      renderAdminPs4Table();
+      renderPs4SubCategoryTabs();
+      renderPs4Section();
+      showToast("تم حذف العنصر من قسم PS4", "error");
+    }
+
+    function handlePs4ImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+          const maxDim = 650;
+          if (width > height) {
+            if (width > maxDim) { height *= maxDim / width; width = maxDim; }
+          } else {
+            if (height > maxDim) { width *= maxDim / height; height = maxDim; }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          setPs4ImagePreview(canvas.toDataURL('image/jpeg', 0.78));
+          showToast("تم تجهيز صورة PS4 بنجاح", "success");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setPs4ImagePreview(base64Url) {
+      const preview = document.getElementById('ps4ImagePreview');
+      const placeholder = document.getElementById('ps4ImagePlaceholder');
+      const hidden = document.getElementById('ps4CustomImageBase64');
+      const removeBtn = document.getElementById('removePs4ImgBtn');
+      if (base64Url && base64Url.length > 0) {
+        preview.src = base64Url;
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        hidden.value = base64Url;
+        removeBtn.classList.remove('hidden');
+      } else {
+        preview.src = "";
+        preview.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        hidden.value = "";
+        removeBtn.classList.add('hidden');
+        document.getElementById('ps4CameraInput').value = "";
+        document.getElementById('ps4GalleryInput').value = "";
+      }
+    }
+
+    function removePs4UploadedImage() {
+      setPs4ImagePreview("");
+    }
+
+    function openPs4ItemModal() {
+      document.getElementById('ps4ModalTitle').innerHTML = `<i class="fa-brands fa-playstation text-blue-400"></i><span>إضافة لعبة أو خدمة PS4</span>`;
+      document.getElementById('editPs4ItemId').value = "";
+      document.getElementById('ps4Name').value = "";
+      populatePs4SubCategorySelect(ps4SubCategories[0] || "صيانة أجهزة PS4");
+      document.getElementById('ps4PriceUSD').value = "";
+      document.getElementById('ps4PriceSYP').value = "";
+      document.getElementById('ps4EditionTag').value = "";
+      document.getElementById('ps4Desc').value = "";
+      document.getElementById('ps4InStock').value = "true";
+      setPs4ImagePreview("");
+      document.getElementById('ps4ItemModal').classList.remove('hidden');
+    }
+
+    function editPs4ItemModal(id) {
+      const item = ps4Items.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('ps4ModalTitle').innerHTML = `<i class="fa-brands fa-playstation text-blue-400"></i><span>تعديل: ${item.name}</span>`;
+      document.getElementById('editPs4ItemId').value = item.id;
+      document.getElementById('ps4Name').value = item.name;
+      populatePs4SubCategorySelect(item.subCategory);
+      document.getElementById('ps4PriceUSD').value = (item.priceUSD !== null && item.priceUSD !== undefined) ? item.priceUSD : "";
+      document.getElementById('ps4PriceSYP').value = item.priceSYP;
+      document.getElementById('ps4EditionTag').value = item.editionTag || "";
+      document.getElementById('ps4Desc').value = item.description || "";
+      document.getElementById('ps4InStock').value = item.inStock ? "true" : "false";
+      setPs4ImagePreview(item.image || "");
+      document.getElementById('ps4ItemModal').classList.remove('hidden');
+    }
+
+    function closePs4ItemModal() {
+      document.getElementById('ps4ItemModal').classList.add('hidden');
+    }
+
+    function handlePs4ItemSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('editPs4ItemId').value;
+      const name = document.getElementById('ps4Name').value.trim();
+      const subCategory = document.getElementById('ps4SubCategorySelect').value;
+      const rawPs4Usd = parseFloat(document.getElementById('ps4PriceUSD').value);
+      const priceUSD = isNaN(rawPs4Usd) ? null : rawPs4Usd;
+      const priceSYP = parseFloat(document.getElementById('ps4PriceSYP').value);
+      const editionTag = document.getElementById('ps4EditionTag').value.trim();
+      const description = document.getElementById('ps4Desc').value.trim();
+      const inStock = document.getElementById('ps4InStock').value === "true";
+      const image = document.getElementById('ps4CustomImageBase64').value;
+
+      if (!name || isNaN(priceSYP)) return;
+
+      if (id) {
+        const idx = ps4Items.findIndex(x => x.id === id);
+        if (idx !== -1) {
+          ps4Items[idx] = { ...ps4Items[idx], name, subCategory, priceUSD, priceSYP, editionTag, description, inStock, image };
+          showToast("تم تحديث عنصر PS4 بنجاح", "success");
+        }
+      } else {
+        ps4Items.unshift({
+          id: "ps4_" + Date.now(),
+          name, subCategory, priceUSD, priceSYP, editionTag, description, inStock, image
+        });
+        showToast("تمت إضافة العنصر إلى قسم PS4 بنجاح", "success");
+      }
+
+      saveStorage();
+      closePs4ItemModal();
+      renderAdminPs4Table();
+      renderPs4SubCategoryTabs();
+      renderPs4Section();
+    }
+
+    function openPs4ServiceModal() {
+      document.getElementById('ps4ServiceModal').classList.remove('hidden');
+    }
+
+    function closePs4ServiceModal() {
+      document.getElementById('ps4ServiceModal').classList.add('hidden');
+    }
+
+    function sendPs4WhatsApp() {
+      const reqType = document.getElementById('ps4ReqType').value;
+      const model = document.getElementById('ps4ReqModel').value.trim() || 'PlayStation 4';
+      const details = document.getElementById('ps4ReqDetails').value.trim();
+      const payMethod = document.getElementById('ps4ReqPayment').value;
+      const client = document.getElementById('ps4ReqClient').value.trim();
+
+      if (!details) {
+        showToast("يرجى كتابة تفاصيل الطلب أو أسماء الألعاب", "error");
+        return;
+      }
+      if (!client) {
+        showToast("يرجى كتابة الاسم ورقم الهاتف", "error");
+        return;
+      }
+
+      let text = `🎮 *طلب قسم PlayStation 4 - TECHNO E Servis*\n`;
+      text += `🔹 *القسم:* ${reqType}\n`;
+      text += `🕹️ *الجهاز:* ${model}\n`;
+      text += `📝 *التفاصيل:* ${details}\n`;
+      text += `💳 *طريقة الدفع:* ${payMethod}\n`;
+      text += `👤 *العميل:* ${client}\n`;
+      text += `📍 *الفرع:* مزة جبل - بناء 27`;
+
+      closePs4ServiceModal();
+      window.open(`https://wa.me/${shopPhone}?text=${encodeURIComponent(text)}`, '_blank');
     }
 
     function closeImageLightbox() {
