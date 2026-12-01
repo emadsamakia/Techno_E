@@ -148,7 +148,7 @@
           </div>
 
           <h1 class="text-2xl sm:text-4xl font-black text-white leading-tight">
-            حلول طاقة بديلة وإنارة متكاملة بمواصفات <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-neonLime">Pure Sine Wave</span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-neonLime">المركز التخصصي لصيانة الانفيرترات والاجهزة المنزلية</span>
           </h1>
 
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -885,6 +885,29 @@
       return num.toLocaleString('en-US', { maximumFractionDigits: 2 }) + " ل.س";
     }
 
+    function expireOffersIfNeeded(syncToCloud = true) {
+      const now = Date.now();
+      let changed = false;
+      products.forEach(p => {
+        if (p.isOffer && p.offerEndsAt && Number(p.offerEndsAt) <= now) {
+          if (p.oldPriceSYP !== null && p.oldPriceSYP !== undefined && !isNaN(parseFloat(p.oldPriceSYP)) && Number(p.oldPriceSYP) > Number(p.priceSYP)) {
+            p.priceSYP = Number(p.oldPriceSYP);
+          }
+          p.isOffer = false;
+          p.oldPriceSYP = null;
+          p.offerEndsAt = null;
+          changed = true;
+        }
+      });
+      if (changed) {
+        saveLocalOnly();
+        if (syncToCloud && firebaseDbUrl) {
+          pushToCloud();
+        }
+      }
+      return changed;
+    }
+
     function normalizeFirebaseUrl(url) {
       if (!url) return "";
       let clean = url.trim().replace(/\/+$/, "");
@@ -920,13 +943,17 @@
         const data = await res.json();
         if (data) {
           if (Array.isArray(data.categories) && data.categories.length > 0) categories = data.categories;
-          if (Array.isArray(data.products)) products = data.products;
+          if (Array.isArray(data.products)) {
+            products = data.products;
+            expireOffersIfNeeded(true);
+          }
           if (Array.isArray(data.deliveryZones)) deliveryZones = data.deliveryZones;
           if (data.shopPhone) shopPhone = data.shopPhone;
           if (data.adminPin) adminPin = data.adminPin;
 
           saveLocalOnly();
-          renderAdminDeliveryZones();
+          expireOffersIfNeeded(false);
+      renderAdminDeliveryZones();
           renderDeliverySelect();
           renderCategoryTabs();
           renderStore();
@@ -948,7 +975,17 @@
       if (!cleanUrl) return;
       updateSyncUI(true, "جاري المزامنة...");
       try {
+        let existingData = {};
+        try {
+          const getRes = await fetch(`${cleanUrl}/techno_store_data.json`);
+          if (getRes.ok) {
+            const parsed = await getRes.json();
+            if (parsed && typeof parsed === 'object') existingData = parsed;
+          }
+        } catch (e) {}
+
         const payload = {
+          ...existingData,
           categories,
           products,
           deliveryZones,
@@ -1016,6 +1053,16 @@
       if (firebaseDbUrl) {
         await pullFromCloud();
       }
+
+      setInterval(() => {
+        if (expireOffersIfNeeded(true)) {
+          renderCategoryTabs();
+          renderStore();
+          if (isAdminLoggedIn) {
+            renderAdminTable();
+          }
+        }
+      }, 1000);
     });
 
     function renderAdminDeliveryZones() {
