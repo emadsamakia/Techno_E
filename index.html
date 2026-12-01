@@ -86,28 +86,63 @@
       <div class="flex items-center justify-between gap-2">
         
         <!-- Logo -->
-        <div onclick="switchView('store')" class="flex items-center gap-2 cursor-pointer select-none">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-slate-900 border border-slate-700/80 p-1 flex flex-col items-center justify-center shadow-lg">
-            <svg viewBox="0 0 80 40" class="w-full h-6">
-              <path d="M 5 20 Q 22 -3, 40 20 T 75 20" fill="none" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round"/>
-              <path d="M 12 20 Q 30 -5, 48 20 T 80 20" fill="none" stroke="#eab308" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
-            </svg>
-            <span class="text-[7px] font-tech text-neonGreen font-black tracking-widest leading-none">PURE SINE</span>
+        <div class="flex items-center gap-2.5 select-none">
+          <div onclick="switchView('store')" class="flex flex-col items-center cursor-pointer">
+            <div class="w-13 h-11 sm:w-14 sm:h-12 rounded-2xl bg-slate-900 border border-slate-700/80 px-1.5 py-1 flex items-center justify-center shadow-lg">
+              <svg viewBox="0 0 110 54" class="w-full h-full">
+                <defs>
+                  <linearGradient id="cardPulseGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#a3e635"/>
+                    <stop offset="50%" stop-color="#22c55e"/>
+                    <stop offset="100%" stop-color="#38bdf8"/>
+                  </linearGradient>
+                  <linearGradient id="cardPulseGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#eab308"/>
+                    <stop offset="60%" stop-color="#a3e635"/>
+                    <stop offset="100%" stop-color="#22c55e"/>
+                  </linearGradient>
+                </defs>
+                <!-- Left Terminal Pad with 3 pins -->
+                <rect x="3" y="18" width="13" height="18" rx="3" fill="#a3e635" opacity="0.9"/>
+                <line x1="6" y1="22" x2="13" y2="22" stroke="#0a0e17" stroke-width="2" stroke-linecap="round"/>
+                <line x1="6" y1="27" x2="13" y2="27" stroke="#0a0e17" stroke-width="2" stroke-linecap="round"/>
+                <line x1="6" y1="32" x2="13" y2="32" stroke="#0a0e17" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Right Terminal Pad with 3 pins -->
+                <rect x="94" y="18" width="13" height="18" rx="3" fill="#a3e635" opacity="0.9"/>
+                <line x1="97" y1="22" x2="104" y2="22" stroke="#0a0e17" stroke-width="2" stroke-linecap="round"/>
+                <line x1="97" y1="27" x2="104" y2="27" stroke="#0a0e17" stroke-width="2" stroke-linecap="round"/>
+                <line x1="97" y1="32" x2="104" y2="32" stroke="#0a0e17" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Secondary Yellow/Lime Pulse Wave (Card Style) -->
+                <path d="M 16 25 L 25 25 C 31 25, 34 8, 41 8 C 48 8, 50 38, 57 38 C 63 38, 66 20, 73 20 C 79 20, 82 29, 88 29 L 94 29" fill="none" stroke="url(#cardPulseGrad2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+
+                <!-- Primary Neon Green/Cyan Pulse Wave (Card Style) -->
+                <path d="M 16 29 L 23 29 C 29 29, 32 43, 39 43 C 46 43, 49 11, 57 11 C 65 11, 67 34, 74 34 C 80 34, 83 25, 89 25 L 94 25" fill="none" stroke="url(#cardPulseGrad1)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="text-[9px] font-tech font-bold text-neonLime tracking-wider leading-none mt-1">Emad</span>
           </div>
 
           <div>
-            <div class="flex items-center gap-1 leading-none">
+            <div onclick="handleSecretAdminTap()" class="flex items-center gap-1 leading-none cursor-pointer" title="">
               <span class="text-lg sm:text-xl font-black font-tech text-white">TECHNO <span class="text-neonGreen">E</span></span>
               <span class="text-xs font-light font-tech text-slate-300">Servis</span>
             </div>
-            <p class="text-[10px] text-slate-400 font-semibold mt-0.5">أنظمة طاقة • إنارة • صيانة إنفرترات</p>
+            <p onclick="switchView('store')" class="text-[10px] text-slate-400 font-semibold mt-0.5 cursor-pointer">أنظمة طاقة • إنارة • صيانة إنفرترات</p>
           </div>
         </div>
 
         <!-- Header Actions -->
         <div class="flex items-center gap-1.5 sm:gap-2">
+
+          <button onclick="scrollToOffers()" id="headerOffersBtn" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-black text-amber-300 transition-all flex items-center gap-1.5 relative">
+            <i class="fa-solid fa-fire text-amber-400"></i>
+            <span>العروض</span>
+            <span id="headerOffersDot" class="hidden w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+          </button>
           
-          <button id="adminHeaderBtn" onclick="handleAdminButtonClick()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition-all flex items-center gap-1.5">
+          <button id="adminHeaderBtn" onclick="handleAdminButtonClick()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition-all items-center gap-1.5">
             <i id="adminLockIcon" class="fa-solid fa-lock text-neonGreen"></i>
             <span id="adminBtnText">لوحة الإدارة</span>
           </button>
@@ -148,7 +183,7 @@
           </div>
 
           <h1 class="text-2xl sm:text-4xl font-black text-white leading-tight">
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-neonLime">المركز التخصصي لصيانة الانفيرترات والاجهزة المنزلية</span>
+            حلول طاقة بديلة وإنارة متكاملة بمواصفات <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-neonLime">Pure Sine Wave</span>
           </h1>
 
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -174,6 +209,25 @@
         </div>
       </section>
 
+      <!-- EXCLUSIVE OFFERS & DISCOUNTS SECTION -->
+      <section id="offersSection" class="hidden space-y-4">
+        <div class="rounded-3xl bg-gradient-to-r from-amber-600/20 via-red-600/15 to-emerald-600/20 border border-amber-500/40 p-4 sm:p-5 flex items-center justify-between gap-3 shadow-lg">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-amber-400 font-black text-xs mb-1">
+              <i class="fa-solid fa-fire-flame-curved animate-bounce"></i>
+              <span>عروض وحسومات لفترة محدودة</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-black text-white">أقوى العروض والخصومات الحالية في Techno E</h2>
+            <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5">أسعار مخفضة ومحدّثة لحظياً مع التطبيق — اغتنم العرض قبل انتهاء المؤقت</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xl flex-shrink-0">
+            <i class="fa-solid fa-percent"></i>
+          </div>
+        </div>
+
+        <div id="offersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+      </section>
+
       <!-- DYNAMIC CATEGORIES & SEARCH BAR -->
       <section id="catalogAnchor" class="space-y-3">
         <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
@@ -196,11 +250,17 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
-          <label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-neonGreen select-none">
-            <input type="checkbox" id="stockOnlyCheckbox" onchange="toggleStockFilter(this.checked)" class="rounded bg-cardBg border-slate-700 text-neonGreen">
-            <span>عرض القطع المتوفرة حالياً في المحل فقط</span>
-          </label>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 px-1">
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-neonGreen select-none">
+              <input type="checkbox" id="stockOnlyCheckbox" onchange="toggleStockFilter(this.checked)" class="rounded bg-cardBg border-slate-700 text-neonGreen">
+              <span>عرض القطع المتوفرة حالياً في المحل فقط</span>
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer text-amber-300 hover:text-amber-200 select-none font-bold">
+              <input type="checkbox" id="offersOnlyCheckbox" onchange="toggleOffersFilter(this.checked)" class="rounded bg-cardBg border-amber-500/50 text-amber-500">
+              <span>العروض والحسومات فقط</span>
+            </label>
+          </div>
           <span id="cloudStatusBadge" class="text-neonGreen/90 font-semibold">جميع الأسعار بالليرة السورية</span>
         </div>
       </section>
@@ -367,6 +427,7 @@
                 <th class="py-2.5 px-3">الشركة المصنعة</th>
                 <th class="py-2.5 px-3">الصنف</th>
                 <th class="py-2.5 px-3">السعر (ل.س)</th>
+                <th class="py-2.5 px-3 text-center">العرض والحسم</th>
                 <th class="py-2.5 px-3 text-center">التوفر</th>
                 <th class="py-2.5 px-3 text-center">إجراءات</th>
               </tr>
@@ -562,6 +623,24 @@
           <div>
             <label class="block text-neonGreen font-semibold mb-1">السعر بالليرة السورية (أي رقم) *</label>
             <input type="number" step="any" inputmode="decimal" id="pPriceSYP" required placeholder="اكتب أي رقم (مثلاً 47250)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+          </div>
+        </div>
+
+        <!-- EXCLUSIVE OFFER & DISCOUNT SETTINGS -->
+        <div class="p-3 bg-amber-500/10 rounded-2xl border border-amber-500/30 space-y-2.5">
+          <label class="flex items-center gap-2 cursor-pointer font-black text-amber-400">
+            <input type="checkbox" id="pIsOffer" onchange="toggleOfferFields(this.checked)" class="rounded bg-slate-900 border-amber-500/50 text-amber-500">
+            <span>تفعيل كـ "عرض وحسم خاص" مع إظهار السعر القديم ونسبة الخصم</span>
+          </label>
+          <div id="offerFieldsBox" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div>
+              <label class="block text-[11px] text-slate-300 mb-1">السعر القديم قبل الحسم (ل.س)</label>
+              <input type="number" step="any" inputmode="decimal" id="pOldPriceSYP" placeholder="مثلاً: 5100000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-white font-bold">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-300 mb-1">وقت انتهاء العرض (اختياري)</label>
+              <input type="datetime-local" id="pOfferEndsAt" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white text-[11px]">
+            </div>
           </div>
         </div>
 
@@ -877,12 +956,17 @@
     let activeCategory = "all";
     let searchQuery = "";
     let onlyInStock = false;
+    let onlyOffers = false;
     let isAdminLoggedIn = false;
 
     function formatSYP(amount) {
       const num = Number(amount);
       if (isNaN(num)) return "0 ل.س";
       return num.toLocaleString('en-US', { maximumFractionDigits: 2 }) + " ل.س";
+    }
+
+    function isProductOfferActive(prod) {
+      return Boolean(prod.isOffer && (!prod.offerEndsAt || Number(prod.offerEndsAt) > Date.now()));
     }
 
     function expireOffersIfNeeded(syncToCloud = true) {
@@ -952,10 +1036,10 @@
           if (data.adminPin) adminPin = data.adminPin;
 
           saveLocalOnly();
-          expireOffersIfNeeded(false);
-      renderAdminDeliveryZones();
+          renderAdminDeliveryZones();
           renderDeliverySelect();
           renderCategoryTabs();
+          renderOffersSection();
           renderStore();
           if (isAdminLoggedIn) {
             renderAdminCategoriesList();
@@ -1044,25 +1128,17 @@
       if (firebaseDbUrl) {
         document.getElementById('firebaseUrlInput').value = firebaseDbUrl;
       }
+      expireOffersIfNeeded(false);
       renderAdminDeliveryZones();
       renderDeliverySelect();
       renderCategoryTabs();
+      renderOffersSection();
       renderStore();
       updateCartBadge();
 
       if (firebaseDbUrl) {
         await pullFromCloud();
       }
-
-      setInterval(() => {
-        if (expireOffersIfNeeded(true)) {
-          renderCategoryTabs();
-          renderStore();
-          if (isAdminLoggedIn) {
-            renderAdminTable();
-          }
-        }
-      }, 1000);
     });
 
     function renderAdminDeliveryZones() {
@@ -1168,9 +1244,15 @@
     /* Dynamic Categories Rendering */
     function renderCategoryTabs() {
       const container = document.getElementById('categoryTabsContainer');
+      const activeOffersCount = products.filter(p => isProductOfferActive(p)).length;
+
       let html = `
         <button onclick="filterCategory('all')" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${activeCategory === 'all' ? 'bg-neonGreen text-slate-950 shadow' : 'bg-cardBg text-slate-300 border border-slate-800 hover:bg-slate-800'}">
           الكل (${products.length})
+        </button>
+        <button onclick="filterCategory('__offers__')" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all flex items-center gap-1.5 ${activeCategory === '__offers__' ? 'bg-amber-500 text-slate-950 shadow' : 'bg-amber-500/15 text-amber-300 border border-amber-500/40 hover:bg-amber-500/25'}">
+          <i class="fa-solid fa-fire text-[11px]"></i>
+          <span>العروض (${activeOffersCount})</span>
         </button>
       `;
 
@@ -1193,19 +1275,210 @@
       renderStore();
     }
 
+    function scrollToOffers() {
+      if (!document.getElementById('adminView').classList.contains('hidden')) {
+        switchView('store');
+      }
+      const offersSec = document.getElementById('offersSection');
+      if (offersSec && !offersSec.classList.contains('hidden')) {
+        offersSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        filterCategory('__offers__');
+        document.getElementById('catalogAnchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function buildProductCardHTML(prod, showCountdown = false) {
+      const hasCustomImg = prod.image && prod.image.trim().length > 0;
+      const formattedPrice = formatSYP(prod.priceSYP);
+      const isOfferActive = isProductOfferActive(prod);
+
+      let discountBadge = "";
+      let savedAmountText = "";
+      if (isOfferActive && prod.oldPriceSYP && Number(prod.oldPriceSYP) > Number(prod.priceSYP)) {
+        const oldP = Number(prod.oldPriceSYP);
+        const newP = Number(prod.priceSYP);
+        const pct = Math.round(((oldP - newP) / oldP) * 100);
+        const saved = oldP - newP;
+        discountBadge = `<span class="text-[10px] font-black bg-red-600 text-white px-2 py-0.5 rounded-lg shadow">حسم ${pct}%</span>`;
+        savedAmountText = `<span class="text-[10px] font-bold text-amber-300">وفّر ${formatSYP(saved)}</span>`;
+      } else if (isOfferActive) {
+        discountBadge = `<span class="text-[10px] font-black bg-amber-500 text-slate-950 px-2 py-0.5 rounded-lg">عرض خاص</span>`;
+      }
+
+      const cardBorder = isOfferActive
+        ? 'border-amber-500/40 hover:border-amber-400 shadow-lg shadow-amber-500/5'
+        : 'border-slate-800 hover:border-slate-700';
+
+      return `
+        <div class="bg-cardBg border ${cardBorder} rounded-3xl p-4 flex flex-col justify-between transition-all duration-200">
+          <div>
+            <!-- Top Badges: Category + Brand + Discount -->
+            <div class="flex items-center justify-between gap-1.5 mb-2.5 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">${prod.category}</span>
+                ${prod.brand ? `
+                  <span class="text-[10px] font-black px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1">
+                    <i class="fa-solid fa-tag text-[9px]"></i>
+                    ${prod.brand}
+                  </span>
+                ` : ''}
+                ${discountBadge}
+              </div>
+
+              ${prod.inStock ? `
+                <span class="text-[10px] font-black text-neonGreen bg-neonGreen/10 border border-neonGreen/30 px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-neonGreen animate-pulse"></span>
+                  متوفر
+                </span>
+              ` : `
+                <span class="text-[10px] font-bold text-red-400 bg-red-500/10 border border-red-500/20 px-2 py-0.5 rounded-full">
+                  غير متوفر
+                </span>
+              `}
+            </div>
+
+            <!-- Countdown Timer Banner if Offer -->
+            ${(showCountdown && isOfferActive && prod.offerEndsAt) ? `
+              <div class="mb-2.5 p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-[11px]">
+                <span class="font-bold text-amber-300 flex items-center gap-1"><i class="fa-regular fa-clock"></i> ينتهي العرض خلال:</span>
+                <span class="font-mono font-black text-amber-400 offer-countdown" data-ends="${prod.offerEndsAt}" dir="ltr">--:--:--</span>
+              </div>
+            ` : ''}
+
+            <!-- Image Container -->
+            <div class="h-44 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 flex items-center justify-center relative overflow-hidden mb-3">
+              ${hasCustomImg ? `
+                <img src="${prod.image}" alt="${prod.name}" onclick="openImageLightbox('${prod.id}')" title="اضغط لتكبير الصورة" class="w-full h-full object-contain p-1.5 rounded-2xl cursor-zoom-in hover:scale-105 transition-transform duration-200" />
+              ` : `
+                <i class="fa-solid ${prod.icon || 'fa-bolt'} text-4xl text-neonGreen"></i>
+              `}
+              <span class="absolute bottom-1.5 left-2 text-[8px] font-tech text-slate-400 bg-black/70 px-1.5 py-0.5 rounded tracking-wider">TECHNO E</span>
+            </div>
+
+            <h3 class="text-sm font-black text-white leading-snug">${prod.name}</h3>
+            <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">${prod.description || 'معدات أصلية مفحوصة ومكفولة داخل مركزنا.'}</p>
+
+            <!-- Technical Specs -->
+            <div class="mt-3 rounded-xl bg-slate-900/90 border border-slate-800/80 p-2.5 space-y-1.5 text-[11px]">
+              ${prod.brand ? `
+              <div class="flex justify-between border-b border-slate-800/60 pb-1">
+                <span class="text-slate-400">🏭 الشركة / الماركة:</span>
+                <span class="font-bold text-amber-300">${prod.brand}</span>
+              </div>` : ''}
+              ${prod.voltage ? `
+              <div class="flex justify-between border-b border-slate-800/60 pb-1">
+                <span class="text-slate-400">⚡ الجهد / الدخل:</span>
+                <span class="font-bold text-white">${prod.voltage}</span>
+              </div>` : ''}
+              ${prod.power ? `
+              <div class="flex justify-between border-b border-slate-800/60 pb-1">
+                <span class="text-slate-400">📊 الاستطاعة / القياس:</span>
+                <span class="font-bold text-white">${prod.power}</span>
+              </div>` : ''}
+              ${prod.warranty ? `
+              <div class="flex justify-between pt-0.5">
+                <span class="text-slate-400">🛡️ الضمان:</span>
+                <span class="font-bold text-neonGreen">${prod.warranty}</span>
+              </div>` : ''}
+            </div>
+          </div>
+
+          <!-- Price (SYP ONLY) & Add Button -->
+          <div class="pt-3 mt-3 border-t border-slate-800">
+            <div class="flex items-end justify-between mb-2.5">
+              <div>
+                ${(isOfferActive && prod.oldPriceSYP && Number(prod.oldPriceSYP) > Number(prod.priceSYP)) ? `
+                  <div class="text-[11px] line-through text-slate-400 font-semibold">${formatSYP(prod.oldPriceSYP)}</div>
+                ` : ''}
+                <div class="text-lg font-black text-neonGreen">
+                  ${formattedPrice}
+                </div>
+              </div>
+              <div class="text-left flex flex-col items-end gap-1">
+                ${savedAmountText}
+                <span class="text-[10px] text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">السعر النهائي</span>
+              </div>
+            </div>
+
+            ${prod.inStock ? `
+              <button onclick="addToCart('${prod.id}')" class="w-full py-2.5 rounded-xl bg-neonGreen hover:bg-emerald-400 active:scale-95 text-slate-950 font-black text-xs transition-all flex items-center justify-center gap-1.5 shadow-md">
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>إضافة إلى السلة</span>
+              </button>
+            ` : `
+              <button disabled class="w-full py-2.5 rounded-xl bg-slate-900 text-slate-500 font-bold text-xs border border-slate-800 cursor-not-allowed">
+                القطعة غير متوفرة حالياً
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOffersSection() {
+      const section = document.getElementById('offersSection');
+      const grid = document.getElementById('offersGrid');
+      const headerDot = document.getElementById('headerOffersDot');
+      if (!section || !grid) return;
+
+      const activeOffers = products.filter(p => isProductOfferActive(p));
+      if (activeOffers.length > 0) {
+        section.classList.remove('hidden');
+        if (headerDot) headerDot.classList.remove('hidden');
+        grid.innerHTML = activeOffers.map(p => buildProductCardHTML(p, true)).join('');
+        updateOfferCountdowns();
+      } else {
+        section.classList.add('hidden');
+        if (headerDot) headerDot.classList.add('hidden');
+        grid.innerHTML = "";
+      }
+    }
+
+    function updateOfferCountdowns() {
+      const now = Date.now();
+      let anyExpired = false;
+      document.querySelectorAll('.offer-countdown').forEach(el => {
+        const ends = Number(el.getAttribute('data-ends'));
+        const diff = ends - now;
+        if (diff <= 0) {
+          el.textContent = "انتهى العرض";
+          anyExpired = true;
+          return;
+        }
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / 1000 / 60) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        el.textContent = `${d > 0 ? d + 'ي ' : ''}${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      });
+      if (anyExpired && expireOffersIfNeeded(true)) {
+        renderCategoryTabs();
+        renderOffersSection();
+        renderStore();
+        if (isAdminLoggedIn) renderAdminTable();
+      }
+    }
+    setInterval(updateOfferCountdowns, 1000);
+
     /* Store Rendering */
     function renderStore() {
       const grid = document.getElementById('productsGrid');
       const noFound = document.getElementById('noProductsFound');
 
       const filtered = products.filter(p => {
-        const catMatch = activeCategory === 'all' || p.category === activeCategory;
+        const catMatch = activeCategory === 'all'
+          ? true
+          : activeCategory === '__offers__'
+            ? isProductOfferActive(p)
+            : p.category === activeCategory;
         const searchMatch = p.name.toLowerCase().includes(searchQuery) ||
                             (p.brand && p.brand.toLowerCase().includes(searchQuery)) ||
                             (p.category && p.category.toLowerCase().includes(searchQuery)) ||
                             (p.description && p.description.toLowerCase().includes(searchQuery));
         const stockMatch = !onlyInStock || p.inStock;
-        return catMatch && searchMatch && stockMatch;
+        const offerMatch = !onlyOffers || isProductOfferActive(p);
+        return catMatch && searchMatch && stockMatch && offerMatch;
       });
 
       if (filtered.length === 0) {
@@ -1215,98 +1488,7 @@
       }
       noFound.classList.add('hidden');
 
-      grid.innerHTML = filtered.map(prod => {
-        const hasCustomImg = prod.image && prod.image.trim().length > 0;
-        const formattedPrice = formatSYP(prod.priceSYP);
-
-        return `
-          <div class="bg-cardBg border border-slate-800 hover:border-slate-700 rounded-3xl p-4 flex flex-col justify-between transition-all duration-200">
-            <div>
-              <!-- Top Badges: Category + Brand -->
-              <div class="flex items-center justify-between gap-1.5 mb-2.5 flex-wrap">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">${prod.category}</span>
-                  ${prod.brand ? `
-                    <span class="text-[10px] font-black px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1">
-                      <i class="fa-solid fa-tag text-[9px]"></i>
-                      ${prod.brand}
-                    </span>
-                  ` : ''}
-                </div>
-
-                ${prod.inStock ? `
-                  <span class="text-[10px] font-black text-neonGreen bg-neonGreen/10 border border-neonGreen/30 px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-neonGreen animate-pulse"></span>
-                    متوفر
-                  </span>
-                ` : `
-                  <span class="text-[10px] font-bold text-red-400 bg-red-500/10 border border-red-500/20 px-2 py-0.5 rounded-full">
-                    غير متوفر
-                  </span>
-                `}
-              </div>
-
-              <!-- Image Container -->
-              <div class="h-44 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 flex items-center justify-center relative overflow-hidden mb-3">
-                ${hasCustomImg ? `
-                  <img src="${prod.image}" alt="${prod.name}" onclick="openImageLightbox('${prod.id}')" title="اضغط لتكبير الصورة" class="w-full h-full object-contain p-1.5 rounded-2xl cursor-zoom-in hover:scale-105 transition-transform duration-200" />
-                ` : `
-                  <i class="fa-solid ${prod.icon || 'fa-bolt'} text-4xl text-neonGreen"></i>
-                `}
-                <span class="absolute bottom-1.5 left-2 text-[8px] font-tech text-slate-400 bg-black/70 px-1.5 py-0.5 rounded tracking-wider">TECHNO E</span>
-              </div>
-
-              <h3 class="text-sm font-black text-white leading-snug">${prod.name}</h3>
-              <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">${prod.description || 'معدات أصلية مفحوصة ومكفولة داخل مركزنا.'}</p>
-
-              <!-- Technical Specs -->
-              <div class="mt-3 rounded-xl bg-slate-900/90 border border-slate-800/80 p-2.5 space-y-1.5 text-[11px]">
-                ${prod.brand ? `
-                <div class="flex justify-between border-b border-slate-800/60 pb-1">
-                  <span class="text-slate-400">🏭 الشركة / الماركة:</span>
-                  <span class="font-bold text-amber-300">${prod.brand}</span>
-                </div>` : ''}
-                ${prod.voltage ? `
-                <div class="flex justify-between border-b border-slate-800/60 pb-1">
-                  <span class="text-slate-400">⚡ الجهد / الدخل:</span>
-                  <span class="font-bold text-white">${prod.voltage}</span>
-                </div>` : ''}
-                ${prod.power ? `
-                <div class="flex justify-between border-b border-slate-800/60 pb-1">
-                  <span class="text-slate-400">📊 الاستطاعة / القياس:</span>
-                  <span class="font-bold text-white">${prod.power}</span>
-                </div>` : ''}
-                ${prod.warranty ? `
-                <div class="flex justify-between pt-0.5">
-                  <span class="text-slate-400">🛡️ الضمان:</span>
-                  <span class="font-bold text-neonGreen">${prod.warranty}</span>
-                </div>` : ''}
-              </div>
-            </div>
-
-            <!-- Price (SYP ONLY) & Add Button -->
-            <div class="pt-3 mt-3 border-t border-slate-800">
-              <div class="flex items-center justify-between mb-2.5">
-                <div class="text-lg font-black text-neonGreen">
-                  ${formattedPrice}
-                </div>
-                <span class="text-[10px] text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">السعر النهائي</span>
-              </div>
-
-              ${prod.inStock ? `
-                <button onclick="addToCart('${prod.id}')" class="w-full py-2.5 rounded-xl bg-neonGreen hover:bg-emerald-400 active:scale-95 text-slate-950 font-black text-xs transition-all flex items-center justify-center gap-1.5 shadow-md">
-                  <i class="fa-solid fa-cart-plus"></i>
-                  <span>إضافة إلى السلة</span>
-                </button>
-              ` : `
-                <button disabled class="w-full py-2.5 rounded-xl bg-slate-900 text-slate-500 font-bold text-xs border border-slate-800 cursor-not-allowed">
-                  القطعة غير متوفرة حالياً
-                </button>
-              `}
-            </div>
-          </div>
-        `;
-      }).join('');
+      grid.innerHTML = filtered.map(prod => buildProductCardHTML(prod, false)).join('');
     }
 
     function handleSearch(val) {
@@ -1316,6 +1498,11 @@
 
     function toggleStockFilter(val) {
       onlyInStock = val;
+      renderStore();
+    }
+
+    function toggleOffersFilter(val) {
+      onlyOffers = val;
       renderStore();
     }
 
@@ -1491,6 +1678,22 @@
       win.document.close();
     }
 
+    /* Secret 5-Tap Admin Trigger on TECHNO E Servis */
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+    function handleSecretAdminTap() {
+      secretTapCount += 1;
+      clearTimeout(secretTapTimer);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        handleAdminButtonClick();
+        return;
+      }
+      secretTapTimer = setTimeout(() => {
+        secretTapCount = 0;
+      }, 1500);
+    }
+
     /* Admin Operations */
     function handleAdminButtonClick() {
       if (document.getElementById('adminView').classList.contains('hidden')) {
@@ -1548,6 +1751,7 @@
         document.getElementById('adminBtnText').textContent = "لوحة الإدارة";
         document.getElementById('adminLockIcon').className = isAdminLoggedIn ? "fa-solid fa-sliders text-neonGreen" : "fa-solid fa-lock text-neonGreen";
         renderCategoryTabs();
+        renderOffersSection();
         renderStore();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1608,6 +1812,13 @@
       const tbody = document.getElementById('adminTableBody');
       tbody.innerHTML = products.map(p => {
         const hasImg = p.image && p.image.trim().length > 0;
+        const offerActive = isProductOfferActive(p);
+
+        let discountPill = "";
+        if (offerActive && p.oldPriceSYP && Number(p.oldPriceSYP) > Number(p.priceSYP)) {
+          const pct = Math.round(((Number(p.oldPriceSYP) - Number(p.priceSYP)) / Number(p.oldPriceSYP)) * 100);
+          discountPill = `<span class="text-[9px] text-red-400 font-bold">(-${pct}%)</span>`;
+        }
 
         return `
           <tr class="hover:bg-slate-900/60">
@@ -1634,6 +1845,15 @@
             </td>
             <td class="py-2.5 px-3 text-center">
               <button 
+                onclick="toggleOfferStatus('${p.id}')"
+                class="px-2.5 py-1 rounded-lg text-[10px] font-black ${offerActive ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-slate-800 text-slate-400 border border-slate-700'}"
+                title="تفعيل أو إلغاء العرض"
+              >
+                ${offerActive ? `عرض نشط ${discountPill}` : 'تفعيل عرض'}
+              </button>
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <button 
                 onclick="toggleStock('${p.id}')"
                 class="px-2.5 py-1 rounded-lg text-[10px] font-black ${p.inStock ? 'bg-neonGreen/15 text-neonGreen border border-neonGreen/30' : 'bg-red-500/15 text-red-400 border border-red-500/30'}"
               >
@@ -1651,6 +1871,24 @@
       }).join('');
     }
 
+    function toggleOfferStatus(id) {
+      const item = products.find(x => x.id === id);
+      if (!item) return;
+      if (isProductOfferActive(item)) {
+        item.isOffer = false;
+      } else {
+        item.isOffer = true;
+        if (item.offerEndsAt && Number(item.offerEndsAt) <= Date.now()) {
+          item.offerEndsAt = null;
+        }
+      }
+      saveStorage();
+      renderAdminTable();
+      renderCategoryTabs();
+      renderOffersSection();
+      showToast(item.isOffer ? `تم تفعيل العرض لـ "${item.name}"` : `تم إيقاف العرض لـ "${item.name}"`);
+    }
+
     function quickPriceEdit(id, val) {
       const p = parseFloat(val);
       if (!isNaN(p) && p >= 0) {
@@ -1658,6 +1896,8 @@
         if (item) {
           item.priceSYP = p;
           saveStorage();
+          renderAdminTable();
+          renderOffersSection();
           showToast(`تم تعديل السعر إلى ${formatSYP(p)}`, "success");
         }
       }
@@ -1669,6 +1909,7 @@
         item.inStock = !item.inStock;
         saveStorage();
         renderAdminTable();
+        renderOffersSection();
         showToast(`حالة "${item.name}": ${item.inStock ? 'متوفر' : 'غير متوفر'}`);
       }
     }
@@ -1678,6 +1919,7 @@
       saveStorage();
       renderAdminTable();
       renderCategoryTabs();
+      renderOffersSection();
       showToast("تم حذف القطعة من المخزون", "error");
     }
 
@@ -1769,13 +2011,23 @@
       setImagePreview("");
     }
 
+    function toggleOfferFields(checked) {
+      const box = document.getElementById('offerFieldsBox');
+      if (checked) box.classList.remove('hidden');
+      else box.classList.add('hidden');
+    }
+
     function openProductModal() {
-      document.getElementById('prodModalTitle').textContent = "إضافة قطعة جديدة إلى Techno E Servis";
+      document.getElementById('prodModalTitle').textContent = "إضافة قطعة أو عرض جديد إلى Techno E Servis";
       document.getElementById('editProdId').value = "";
       document.getElementById('pName').value = "";
       document.getElementById('pBrand').value = "";
       populateCategorySelect(categories[0] || "إنفرترات");
       document.getElementById('pPriceSYP').value = "";
+      document.getElementById('pIsOffer').checked = false;
+      toggleOfferFields(false);
+      document.getElementById('pOldPriceSYP').value = "";
+      document.getElementById('pOfferEndsAt').value = "";
       document.getElementById('pVoltage').value = "";
       document.getElementById('pPower').value = "";
       document.getElementById('pCharger').value = "";
@@ -1796,6 +2048,15 @@
       document.getElementById('pBrand').value = p.brand || "";
       populateCategorySelect(p.category);
       document.getElementById('pPriceSYP').value = p.priceSYP;
+      document.getElementById('pIsOffer').checked = !!p.isOffer;
+      toggleOfferFields(!!p.isOffer);
+      document.getElementById('pOldPriceSYP').value = (p.oldPriceSYP !== null && p.oldPriceSYP !== undefined) ? p.oldPriceSYP : "";
+      if (p.offerEndsAt) {
+        const dt = new Date(Number(p.offerEndsAt) - (new Date().getTimezoneOffset() * 60000)).toISOString().slice(0, 16);
+        document.getElementById('pOfferEndsAt').value = dt;
+      } else {
+        document.getElementById('pOfferEndsAt').value = "";
+      }
       document.getElementById('pVoltage').value = p.voltage || "";
       document.getElementById('pPower').value = p.power || "";
       document.getElementById('pCharger').value = p.charger || "";
@@ -1818,6 +2079,11 @@
       const brand = document.getElementById('pBrand').value.trim();
       const category = document.getElementById('pCategory').value;
       const priceSYP = parseFloat(document.getElementById('pPriceSYP').value);
+      const isOffer = document.getElementById('pIsOffer').checked;
+      const rawOld = parseFloat(document.getElementById('pOldPriceSYP').value);
+      const oldPriceSYP = (isOffer && !isNaN(rawOld)) ? rawOld : null;
+      const endsStr = document.getElementById('pOfferEndsAt').value;
+      const offerEndsAt = (isOffer && endsStr) ? new Date(endsStr).getTime() : null;
       const voltage = document.getElementById('pVoltage').value.trim();
       const power = document.getElementById('pPower').value.trim();
       const charger = document.getElementById('pCharger').value.trim();
@@ -1832,13 +2098,13 @@
       if (id) {
         const idx = products.findIndex(x => x.id === id);
         if (idx !== -1) {
-          products[idx] = { ...products[idx], name, brand, category, priceSYP, voltage, power, charger, warranty, inStock, icon, description, image };
-          showToast("تم تحديث بيانات القطعة والصورة", "success");
+          products[idx] = { ...products[idx], name, brand, category, priceSYP, isOffer, oldPriceSYP, offerEndsAt, voltage, power, charger, warranty, inStock, icon, description, image };
+          showToast("تم تحديث بيانات القطعة والعرض", "success");
         }
       } else {
         products.unshift({
           id: "p_" + Date.now(),
-          name, brand, category, priceSYP, voltage, power, charger, warranty, inStock, icon, description, image
+          name, brand, category, priceSYP, isOffer, oldPriceSYP, offerEndsAt, voltage, power, charger, warranty, inStock, icon, description, image
         });
         showToast("تمت إضافة القطعة بنجاح", "success");
       }
@@ -1847,6 +2113,7 @@
       closeProductModal();
       renderAdminTable();
       renderCategoryTabs();
+      renderOffersSection();
     }
 
     function openCalcModal() {
