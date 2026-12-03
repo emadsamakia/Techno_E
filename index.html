@@ -94,7 +94,7 @@
         <!-- Logo -->
         <div class="flex items-center gap-2.5 select-none">
           <div onclick="switchView('store'); switchStoreMainSection('products');" class="flex flex-col items-center cursor-pointer">
-            <div class="w-13 h-11 sm:w-14 sm:h-12 rounded-2xl bg-slate-900 border border-slate-700/80 px-1.5 py-1 flex items-center justify-center shadow-lg">
+            <div class="w-[3.25rem] h-11 sm:w-14 sm:h-12 rounded-2xl bg-slate-900 border border-slate-700/80 px-1.5 py-1 flex items-center justify-center shadow-lg">
               <svg viewBox="0 0 110 54" class="w-full h-full">
                 <defs>
                   <linearGradient id="cardPulseGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -1208,7 +1208,6 @@
     /* ============================================================
        SECURITY LAYER 2: FIREBASE AUTH & CONFIGURATION
        ============================================================ */
-    // ضع بيانات مشروعك من Firebase Console -> Project Settings -> Web App هنا لتفعيل تسجيل الدخول الموثّق
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCCCUNU2B6EQlltDbKbw_gd5z6t090eY40",
       authDomain: "techno-e-default-rtdb.firebaseapp.com",
@@ -1373,7 +1372,6 @@
       }
     }
 
-    // إزالة أي آثار سابقة لـ PIN من المتصفح
     localStorage.removeItem('tekno_syp_pin');
 
     let firebaseDbUrl = HARDCODED_FIREBASE_URL;
@@ -1465,7 +1463,6 @@
       const cleanUrl = normalizeFirebaseUrl(firebaseDbUrl);
       if (!cleanUrl) return;
       try {
-        // 1. قراءة البيانات العامة للكتالوج (بدون سعر الصرف السري أو أي بيانات إدارية)
         const res = await fetch(`${cleanUrl}/public_store.json`);
         if (!res.ok) throw new Error("Network error");
         const data = await res.json();
@@ -1490,7 +1487,6 @@
           updateSyncUI(true);
         }
 
-        // 2. إذا كان المدير مسجلاً دخوله، نقرأ الإعدادات الإدارية الخاصة عبر التوكن
         if (isAdminLoggedIn) {
           await pullAdminPrivateData();
         }
@@ -1507,11 +1503,27 @@
         const res = await fetch(`${cleanUrl}/admin_private.json?auth=${encodeURIComponent(token)}`);
         if (!res.ok) throw new Error("Unauthorized");
         const priv = await res.json();
-        if (priv && priv.usdRate) {
-          usdRate = parseFloat(priv.usdRate) || usdRate;
-          localStorage.setItem('tekno_syp_usd_rate', String(usdRate));
-          const rateInput = document.getElementById('adminUsdRateInput');
-          if (rateInput) rateInput.value = usdRate;
+        if (priv) {
+          if (priv.usdRate) {
+            usdRate = parseFloat(priv.usdRate) || usdRate;
+            localStorage.setItem('tekno_syp_usd_rate', String(usdRate));
+            const rateInput = document.getElementById('adminUsdRateInput');
+            if (rateInput) rateInput.value = usdRate;
+          }
+          if (priv.usdMapProducts && typeof priv.usdMapProducts === "object") {
+            products.forEach(p => {
+              if (Object.prototype.hasOwnProperty.call(priv.usdMapProducts, p.id)) {
+                p.priceUSD = priv.usdMapProducts[p.id];
+              }
+            });
+          }
+          if (priv.usdMapPs4 && typeof priv.usdMapPs4 === "object") {
+            ps4Items.forEach(item => {
+              if (Object.prototype.hasOwnProperty.call(priv.usdMapPs4, item.id)) {
+                item.priceUSD = priv.usdMapPs4[item.id];
+              }
+            });
+          }
         }
         renderAdminDeliveryZones();
         renderAdminCategoriesList();
@@ -1535,7 +1547,6 @@
 
       updateSyncUI(true, "جاري المزامنة الآمنة...");
       try {
-        // تنظيف المنتجات قبل الرفع للواجهة العامة: حذف priceUSD من المسار العام حتى لا ينكشف للزبائن
         const publicProducts = products.map(({ priceUSD, ...publicFields }) => publicFields);
         const publicPs4Items = ps4Items.map(({ priceUSD, ...publicFields }) => publicFields);
 
@@ -1549,7 +1560,6 @@
           updatedAt: Date.now()
         };
 
-        // حفظ سعر الصرف والأسعار بالدولار في المسار الإداري المغلق فقط
         const usdMapProducts = {};
         products.forEach(p => {
           if (p.priceUSD !== null && p.priceUSD !== undefined) usdMapProducts[p.id] = p.priceUSD;
