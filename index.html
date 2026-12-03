@@ -18,10 +18,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 
-  <!-- Firebase App & Auth SDK (Compat for single-file static hosting) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
   <script>
     tailwind.config = {
       theme: {
@@ -375,10 +371,10 @@
         <div>
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neonGreen/10 border border-neonGreen/30 text-neonGreen text-xs font-black mb-1">
             <i class="fa-solid fa-shield-halved"></i>
-            لوحة الإدارة المحمية (Firebase Auth) - Techno E Servis
+            لوحة الإدارة - Techno E Servis
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white">إدارة الأصناف والصور والأسعار بالليرة السورية</h2>
-          <p id="adminLoggedEmailLabel" class="text-xs text-neonLime mt-0.5 font-semibold">جلسة إدارة موثقة</p>
+          <p id="adminLoggedEmailLabel" class="text-xs text-neonLime mt-0.5 font-semibold">مسجل الدخول: EmadSam</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -433,9 +429,9 @@
           <div>
             <h3 class="text-sm font-black text-neonGreen flex items-center gap-2">
               <i class="fa-solid fa-cloud-arrow-up"></i>
-              <span>المزامنة السحابية الموثقة (Firebase Authenticated Sync)</span>
+              <span>المزامنة السحابية (Firebase Realtime Database)</span>
             </h3>
-            <p class="text-[11px] text-slate-300 mt-0.5">الكتابة محصورة بحساب المدير الموثّق فقط؛ الزبائن يملكون صلاحية قراءة الكتالوج العام فقط.</p>
+            <p class="text-[11px] text-slate-300 mt-0.5">تتزامن الأسعار والمنتجات تلقائياً مع قاعدة بيانات المتجر السحابية.</p>
           </div>
           <span id="adminSyncStatusPill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-neonGreen/15 text-neonGreen border border-neonGreen/40">
             متصل بالسحابة ✓
@@ -541,12 +537,12 @@
 
         <div class="bg-cardBg border border-slate-800 p-4 rounded-2xl">
           <div class="text-xs text-slate-400 mb-1.5 flex items-center justify-between">
-            <span>تغيير كلمة مرور المدير (Firebase Auth)</span>
+            <span>تغيير كلمة مرور لوحة الإدارة</span>
             <i class="fa-solid fa-key text-amber-400"></i>
           </div>
           <div class="flex items-center gap-2">
-            <input type="password" id="adminNewPassInput" placeholder="كلمة مرور قوية (8 أحرف على الأقل)..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-neonGreen">
-            <button onclick="updateAdminFirebasePassword()" class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs whitespace-nowrap">تحديث</button>
+            <input type="password" id="adminNewPassInput" placeholder="كلمة المرور الجديدة (4 أحرف على الأقل)..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-neonGreen">
+            <button onclick="updateAdminLocalPassword()" class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs whitespace-nowrap">تحديث</button>
           </div>
         </div>
       </div>
@@ -726,7 +722,7 @@
     </div>
   </div>
 
-  <!-- ================= FIREBASE ADMIN AUTH MODAL ================= -->
+  <!-- ================= ADMIN LOGIN MODAL ================= -->
   <div id="adminAuthModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-3">
     <div class="bg-cardBg border border-slate-700 rounded-3xl w-full max-w-sm p-6 text-center space-y-4 shadow-2xl">
       <div class="w-14 h-14 rounded-2xl bg-neonGreen/10 border border-neonGreen/30 text-neonGreen flex items-center justify-center text-xl mx-auto">
@@ -734,29 +730,37 @@
       </div>
       <div>
         <h4 class="text-base font-black text-white">تسجيل دخول إدارة المحل</h4>
-        <p class="text-xs text-slate-400 mt-1">أدخل بريد وكلمة مرور المدير الموثّقة في Firebase Auth</p>
+        <p class="text-xs text-slate-400 mt-1">أدخل اسم المستخدم وكلمة المرور الخاصة بالإدارة</p>
       </div>
       <div class="space-y-2.5 text-right">
         <input 
-          type="email" 
-          id="adminEmailInput" 
+          type="text" 
+          id="adminUsernameInput" 
+          name="admin_user_field"
+          autocomplete="off"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
           dir="ltr"
-          placeholder="admin@techno-e.com" 
+          placeholder="Username" 
           class="w-full text-left font-mono text-xs bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-neonGreen"
+          onkeydown="if(event.key==='Enter') document.getElementById('adminPasswordInput').focus()"
         />
         <input 
           type="password" 
           id="adminPasswordInput" 
+          name="admin_pass_field"
+          autocomplete="new-password"
           dir="ltr"
           placeholder="••••••••" 
           class="w-full text-left font-mono text-sm bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-neonGreen focus:outline-none focus:border-neonGreen"
-          onkeydown="if(event.key==='Enter') confirmFirebaseAdminLogin()"
+          onkeydown="if(event.key==='Enter') confirmDirectAdminLogin()"
         />
       </div>
       <div id="authErrorMsg" class="text-red-400 text-[11px] font-bold hidden"></div>
       <div class="grid grid-cols-2 gap-2">
         <button onclick="closeAdminAuthModal()" class="py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">إلغاء</button>
-        <button id="authSubmitBtn" onclick="confirmFirebaseAdminLogin()" class="py-2.5 rounded-xl bg-neonGreen text-slate-950 text-xs font-black">دخول آمن</button>
+        <button id="authSubmitBtn" onclick="confirmDirectAdminLogin()" class="py-2.5 rounded-xl bg-neonGreen text-slate-950 text-xs font-black">دخول</button>
       </div>
     </div>
   </div>
@@ -1206,29 +1210,12 @@
     }
 
     /* ============================================================
-       SECURITY LAYER 2: FIREBASE AUTH & CONFIGURATION
+       DIRECT ADMIN CREDENTIALS & FIREBASE DATABASE URL
        ============================================================ */
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCCCUNU2B6EQlltDbKbw_gd5z6t090eY40",
-      authDomain: "techno-e-default-rtdb.firebaseapp.com",
-      databaseURL: "https://techno-e-default-rtdb.firebaseio.com",
-      projectId: "techno-e-default-rtdb"
-    };
-
-    const HARDCODED_FIREBASE_URL = FIREBASE_CONFIG.databaseURL;
-    let firebaseAuth = null;
-    let currentAdminUser = null;
-
-    try {
-      if (window.firebase && FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("REPLACE_")) {
-        if (!firebase.apps.length) {
-          firebase.initializeApp(FIREBASE_CONFIG);
-        }
-        firebaseAuth = firebase.auth();
-      }
-    } catch (e) {
-      console.warn("Firebase Auth initialization pending configuration.");
-    }
+    const HARDCODED_FIREBASE_URL = "https://techno-e-default-rtdb.firebaseio.com";
+    const ADMIN_USERNAME = "EmadSam";
+    const DEFAULT_ADMIN_PASSWORD = "808080";
+    let adminPassword = localStorage.getItem('tekno_admin_pass') || DEFAULT_ADMIN_PASSWORD;
 
     const DEFAULT_CATEGORIES = [
       "إنفرترات",
@@ -1432,76 +1419,12 @@
       return isAllowedFirebaseHost(clean) ? clean : "";
     }
 
-    async function getAdminAuthToken() {
-      if (!firebaseAuth || !firebaseAuth.currentUser) return null;
-      return await firebaseAuth.currentUser.getIdToken();
-    }
-
-    function updateSyncUI(connected, statusText = "") {
-      const pill = document.getElementById('adminSyncStatusPill');
-      const badge = document.getElementById('cloudStatusBadge');
-      if (connected) {
-        if (pill) {
-          pill.textContent = statusText || "متصل بالسحابة ومزامن ✓";
-          pill.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-neonGreen/15 text-neonGreen border border-neonGreen/40";
-        }
-        if (badge) {
-          badge.innerHTML = `<i class="fa-solid fa-cloud-check ml-1"></i> الأسعار محدثة لحظياً (ل.س)`;
-        }
-      } else {
-        if (pill) {
-          pill.textContent = statusText || "غير متصل أو صلاحية مرفوضة";
-          pill.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30";
-        }
-      }
-    }
-
-    /* ============================================================
-       SECURITY LAYER 3: SPLIT PUBLIC STORE DATA vs PRIVATE ADMIN DATA
-       ============================================================ */
-    async function pullFromCloud() {
+    async function pullAdminPrivateData() {
       const cleanUrl = normalizeFirebaseUrl(firebaseDbUrl);
       if (!cleanUrl) return;
       try {
-        const res = await fetch(`${cleanUrl}/public_store.json`);
-        if (!res.ok) throw new Error("Network error");
-        const data = await res.json();
-        if (data) {
-          if (Array.isArray(data.categories) && data.categories.length > 0) categories = data.categories;
-          if (Array.isArray(data.products)) {
-            products = data.products;
-            expireOffersIfNeeded(false);
-          }
-          if (Array.isArray(data.ps4SubCategories) && data.ps4SubCategories.length > 0) ps4SubCategories = data.ps4SubCategories;
-          if (Array.isArray(data.ps4Items)) ps4Items = data.ps4Items;
-          if (Array.isArray(data.deliveryZones)) deliveryZones = data.deliveryZones;
-          if (data.shopPhone) shopPhone = String(data.shopPhone).replace(/[^\d]/g, '') || shopPhone;
-
-          saveLocalOnly();
-          renderDeliverySelect();
-          renderCategoryTabs();
-          renderOffersSection();
-          renderPs4SubCategoryTabs();
-          renderPs4Section();
-          renderStore();
-          updateSyncUI(true);
-        }
-
-        if (isAdminLoggedIn) {
-          await pullAdminPrivateData();
-        }
-      } catch (err) {
-        updateSyncUI(false, "تعذر الاتصال بالسحابة - تأكد من Rules");
-      }
-    }
-
-    async function pullAdminPrivateData() {
-      const cleanUrl = normalizeFirebaseUrl(firebaseDbUrl);
-      const token = await getAdminAuthToken();
-      if (!cleanUrl || !token) return;
-      try {
-        const res = await fetch(`${cleanUrl}/admin_private.json?auth=${encodeURIComponent(token)}`);
-        if (!res.ok) throw new Error("Unauthorized");
+        const res = await fetch(`${cleanUrl}/admin_private.json`);
+        if (!res.ok) return;
         const priv = await res.json();
         if (priv) {
           if (priv.usdRate) {
@@ -1531,7 +1454,7 @@
         renderAdminPs4SubCatsList();
         renderAdminPs4Table();
       } catch (err) {
-        showToast("تعذر تحميل إعدادات الإدارة الخاصة (تحقق من صلاحية UID في Rules)", "error");
+        console.warn("Private admin sync skipped:", err);
       }
     }
 
@@ -1539,13 +1462,12 @@
       const cleanUrl = normalizeFirebaseUrl(firebaseDbUrl);
       if (!cleanUrl) return;
 
-      const token = await getAdminAuthToken();
-      if (!isAdminLoggedIn || !token) {
-        showToast("يجب تسجيل الدخول بحساب المدير الموثّق لحفظ التعديلات على السحابة", "error");
+      if (!isAdminLoggedIn) {
+        showToast("يجب تسجيل الدخول للإدارة لحفظ التعديلات على السحابة", "error");
         return;
       }
 
-      updateSyncUI(true, "جاري المزامنة الآمنة...");
+      updateSyncUI(true, "جاري المزامنة...");
       try {
         const publicProducts = products.map(({ priceUSD, ...publicFields }) => publicFields);
         const publicPs4Items = ps4Items.map(({ priceUSD, ...publicFields }) => publicFields);
@@ -1577,23 +1499,23 @@
         };
 
         const [pubRes, admRes] = await Promise.all([
-          fetch(`${cleanUrl}/public_store.json?auth=${encodeURIComponent(token)}`, {
+          fetch(`${cleanUrl}/public_store.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(publicPayload)
           }),
-          fetch(`${cleanUrl}/admin_private.json?auth=${encodeURIComponent(token)}`, {
+          fetch(`${cleanUrl}/admin_private.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(adminPayload)
           })
         ]);
 
-        if (!pubRes.ok || !admRes.ok) throw new Error("Save forbidden");
-        updateSyncUI(true, "تمت المزامنة الآمنة للزبائن ✓");
+        if (!pubRes.ok || !admRes.ok) throw new Error("Save error");
+        updateSyncUI(true, "تمت المزامنة للزبائن ✓");
       } catch (err) {
-        updateSyncUI(false, "رُفض الرفع للسحابة (403 Forbidden)");
-        showToast("رُفض الحفظ: تأكد أن حسابك مصرح له في قواعد Firebase Rules", "error");
+        updateSyncUI(false, "تعذر الحفظ على السحابة - افتح صلاحيات Rules");
+        showToast("تعذر الحفظ على السحابة: تأكد من تفعيل القراءة والكتابة في Firebase Rules", "error");
       }
     }
 
@@ -1735,20 +1657,10 @@
         document.getElementById('firebaseUrlInput').value = firebaseDbUrl;
       }
 
-      if (firebaseAuth) {
-        firebaseAuth.onAuthStateChanged(async (user) => {
-          currentAdminUser = user;
-          isAdminLoggedIn = Boolean(user);
-          if (user) {
-            const lbl = document.getElementById('adminLoggedEmailLabel');
-            if (lbl) lbl.textContent = `جلسة إدارة موثقة: ${user.email}`;
-            await pullAdminPrivateData();
-          } else {
-            if (!document.getElementById('adminView').classList.contains('hidden')) {
-              switchView('store');
-            }
-          }
-        });
+      if (sessionStorage.getItem('tekno_admin_session') === '1') {
+        isAdminLoggedIn = true;
+        const lbl = document.getElementById('adminLoggedEmailLabel');
+        if (lbl) lbl.textContent = `مسجل الدخول: ${ADMIN_USERNAME}`;
       }
 
       expireOffersIfNeeded(false);
@@ -2367,11 +2279,11 @@
     }
 
     /* ============================================================
-       SECURITY LAYER 4: FIREBASE AUTHENTICATED ADMIN SESSION
+       DIRECT USERNAME & PASSWORD ADMIN SESSION
        ============================================================ */
     function handleAdminButtonClick() {
       if (document.getElementById('adminView').classList.contains('hidden')) {
-        if (isAdminLoggedIn && firebaseAuth && firebaseAuth.currentUser) {
+        if (isAdminLoggedIn) {
           switchView('admin');
         } else {
           openAdminAuthModal();
@@ -2383,79 +2295,62 @@
 
     function openAdminAuthModal() {
       document.getElementById('authErrorMsg').classList.add('hidden');
+      document.getElementById('adminUsernameInput').value = "";
       document.getElementById('adminPasswordInput').value = "";
       document.getElementById('adminAuthModal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('adminEmailInput').focus(), 100);
+      setTimeout(() => document.getElementById('adminUsernameInput').focus(), 100);
     }
 
     function closeAdminAuthModal() {
       document.getElementById('adminAuthModal').classList.add('hidden');
     }
 
-    async function confirmFirebaseAdminLogin() {
-      const email = document.getElementById('adminEmailInput').value.trim();
-      const pass = document.getElementById('adminPasswordInput').value;
+    async function confirmDirectAdminLogin() {
+      const userVal = document.getElementById('adminUsernameInput').value.trim();
+      const passVal = document.getElementById('adminPasswordInput').value.trim();
       const errBox = document.getElementById('authErrorMsg');
-      const submitBtn = document.getElementById('authSubmitBtn');
 
-      if (!firebaseAuth) {
-        errBox.textContent = "يرجى إضافة apiKey الخاص بمشروع Firebase داخل كود الصفحة أولاً لتفعيل المصادقة الآمنة.";
+      if (!userVal || !passVal) {
+        errBox.textContent = "يرجى إدخال اسم المستخدم وكلمة المرور.";
         errBox.classList.remove('hidden');
         return;
       }
 
-      if (!email || !pass) {
-        errBox.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور.";
-        errBox.classList.remove('hidden');
-        return;
-      }
-
-      errBox.classList.add('hidden');
-      submitBtn.disabled = true;
-      submitBtn.textContent = "جاري التحقق...";
-
-      try {
-        const cred = await firebaseAuth.signInWithEmailAndPassword(email, pass);
-        currentAdminUser = cred.user;
+      if (userVal.toLowerCase() === ADMIN_USERNAME.toLowerCase() && passVal === adminPassword) {
+        errBox.classList.add('hidden');
         isAdminLoggedIn = true;
+        sessionStorage.setItem('tekno_admin_session', '1');
+        const lbl = document.getElementById('adminLoggedEmailLabel');
+        if (lbl) lbl.textContent = `مسجل الدخول: ${ADMIN_USERNAME}`;
         closeAdminAuthModal();
         await pullAdminPrivateData();
         switchView('admin');
-        showToast("تم تسجيل الدخول الموثّق بنجاح", "success");
-      } catch (err) {
-        errBox.textContent = "بيانات الدخول غير صحيحة أو الحساب غير مخوّل.";
+        showToast("أهلاً بك في لوحة الإدارة", "success");
+      } else {
+        errBox.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة.";
         errBox.classList.remove('hidden');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "دخول آمن";
       }
     }
 
-    async function updateAdminFirebasePassword() {
-      if (!isAdminLoggedIn || !firebaseAuth || !firebaseAuth.currentUser) return;
-      const newPass = document.getElementById('adminNewPassInput').value;
-      if (newPass.length < 8) {
-        showToast("يجب أن تتكون كلمة المرور من 8 أحرف على الأقل", "error");
+    function updateAdminLocalPassword() {
+      if (!isAdminLoggedIn) return;
+      const newPass = document.getElementById('adminNewPassInput').value.trim();
+      if (newPass.length < 4) {
+        showToast("يجب أن تتكون كلمة المرور من 4 أحرف على الأقل", "error");
         return;
       }
-      try {
-        await firebaseAuth.currentUser.updatePassword(newPass);
-        document.getElementById('adminNewPassInput').value = "";
-        showToast("تم تحديث كلمة مرور المدير بنجاح", "success");
-      } catch (err) {
-        showToast("لأسباب أمنية، يرجى تسجيل الخروج والدخول مجدداً قبل تغيير كلمة المرور", "error");
-      }
+      adminPassword = newPass;
+      localStorage.setItem('tekno_admin_pass', adminPassword);
+      document.getElementById('adminNewPassInput').value = "";
+      showToast("تم تحديث كلمة مرور الإدارة بنجاح", "success");
     }
 
-    async function logoutAdmin() {
-      if (firebaseAuth) {
-        try { await firebaseAuth.signOut(); } catch (_) {}
-      }
-      currentAdminUser = null;
+    function logoutAdmin() {
       isAdminLoggedIn = false;
+      sessionStorage.removeItem('tekno_admin_session');
       localStorage.removeItem('tekno_syp_usd_rate');
       switchView('store');
-      showToast("تم تسجيل الخروج الآمن والعودة لوضع الزبون");
+      showToast("تم تسجيل الخروج والعودة لوضع الزبون");
     }
 
     function switchView(view) {
